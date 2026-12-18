@@ -1,0 +1,1251 @@
+{
+ "indomain_version": 1,
+ "stage": "frozen",
+ "corpus": "cicids2018",
+ "model": "cnn_bilstm_bensaid2023",
+ "seed": 3,
+ "split_fingerprint": "bac2b7868cd587b5",
+ "dry_run": false,
+ "source": {
+  "dir": "experiments\\results_v5\\clean_temporal\\cnn_bilstm_bensaid2023\\seed3",
+  "tag": null,
+  "protocol": "clean_temporal",
+  "kind": "dl",
+  "train_version": 5,
+  "config": {
+   "lr": 0.0005370996819339931,
+   "batch": 512,
+   "wd": 0.0,
+   "beta": 0.5,
+   "l2mult": 0.0
+  },
+  "config_source": "selected8"
+ },
+ "source_metrics_sha1": "41a30cf44f381bfb",
+ "thresholds": "frozen UNSW clean_temporal VALIDATION rules (train_info.rules)",
+ "rules": {
+  "max_ba": {
+   "t": 0.27841308226372796,
+   "gamma": 1.0,
+   "val_ba": 0.9998733070656649
+  },
+  "fpr_0.001": {
+   "t": -14.325656166390674,
+   "gamma": 0.8812222222222219,
+   "val_fp_expected": 78.931,
+   "val_fpr_expected": 0.001,
+   "n_benign_val": 78931,
+   "n_ties_at_threshold": 9
+  },
+  "fpr_0.0001": {
+   "t": 12.793242158188479,
+   "gamma": 0.8931000000000004,
+   "val_fp_expected": 7.8931000000000004,
+   "val_fpr_expected": 0.0001,
+   "n_benign_val": 78931,
+   "n_ties_at_threshold": 1
+  }
+ },
+ "unsw_features": [
+  "L7_PROTO",
+  "OUT_BYTES",
+  "OUT_PKTS",
+  "TCP_FLAGS",
+  "CLIENT_TCP_FLAGS",
+  "SERVER_TCP_FLAGS",
+  "MIN_TTL",
+  "MAX_TTL",
+  "SHORTEST_FLOW_PKT",
+  "MIN_IP_PKT_LEN",
+  "SRC_TO_DST_SECOND_BYTES",
+  "RETRANSMITTED_IN_BYTES",
+  "RETRANSMITTED_IN_PKTS",
+  "RETRANSMITTED_OUT_BYTES",
+  "RETRANSMITTED_OUT_PKTS",
+  "NUM_PKTS_128_TO_256_BYTES",
+  "NUM_PKTS_1024_TO_1514_BYTES",
+  "ICMP_TYPE",
+  "ICMP_IPV4_TYPE",
+  "SRC_TO_DST_IAT_MIN"
+ ],
+ "scorer": {
+  "kind": "dl",
+  "n_params": 83828,
+  "reload_check": {
+   "available": true,
+   "ok": true,
+   "n": 80997,
+   "max_abs_diff": 0.0,
+   "n_max_ba_decision_flips": 0,
+   "tolerance": 0.001
+  }
+ },
+ "test": {
+  "n": 1721167,
+  "n_benign": 1567633,
+  "n_attack": 153534,
+  "n_nonfinite_scores": 0,
+  "auroc": 0.3611090794394058,
+  "pr_auc": 0.07057692893776478,
+  "families": {
+   "SSH-Bruteforce": {
+    "n": 18327,
+    "supported": true,
+    "auroc_vs_benign": 0.0004820125716746366
+   },
+   "DoS_attacks-GoldenEye": {
+    "n": 5345,
+    "supported": true,
+    "auroc_vs_benign": 0.04865152936773122
+   },
+   "DoS_attacks-Slowloris": {
+    "n": 685,
+    "supported": true,
+    "auroc_vs_benign": 0.5722693939597558
+   },
+   "DoS_attacks-Hulk": {
+    "n": 19515,
+    "supported": true,
+    "auroc_vs_benign": 0.5727352178561612
+   },
+   "DDoS_attacks-LOIC-HTTP": {
+    "n": 51837,
+    "supported": true,
+    "auroc_vs_benign": 0.1363929901104124
+   },
+   "DDOS_attack-LOIC-UDP": {
+    "n": 337,
+    "supported": true,
+    "auroc_vs_benign": 0.739457749945224
+   },
+   "DDOS_attack-HOIC": {
+    "n": 47592,
+    "supported": true,
+    "auroc_vs_benign": 0.6662496963599416
+   },
+   "Brute_Force_-Web": {
+    "n": 174,
+    "supported": true,
+    "auroc_vs_benign": 0.15338293795321595
+   },
+   "Brute_Force_-XSS": {
+    "n": 13,
+    "supported": false,
+    "auroc_vs_benign": 0.10707039015067744
+   },
+   "SQL_Injection": {
+    "n": 23,
+    "supported": false,
+    "auroc_vs_benign": 0.33492286168687607
+   },
+   "Infilteration": {
+    "n": 9139,
+    "supported": true,
+    "auroc_vs_benign": 0.4591480773711194
+   },
+   "Bot": {
+    "n": 547,
+    "supported": true,
+    "auroc_vs_benign": 0.6311124899745946
+   }
+  },
+  "matched": {
+   "DoS": {
+    "members": [
+     "DoS_attacks-GoldenEye",
+     "DoS_attacks-Slowloris",
+     "DoS_attacks-SlowHTTPTest",
+     "DoS_attacks-Hulk",
+     "DDoS_attacks-LOIC-HTTP",
+     "DDOS_attack-LOIC-UDP",
+     "DDOS_attack-HOIC"
+    ],
+    "members_supported": [
+     "DoS_attacks-GoldenEye",
+     "DoS_attacks-Slowloris",
+     "DoS_attacks-Hulk",
+     "DDoS_attacks-LOIC-HTTP",
+     "DDOS_attack-LOIC-UDP",
+     "DDOS_attack-HOIC"
+    ],
+    "n": 125311,
+    "auroc_vs_benign_pooled": 0.4058425116314072
+   }
+  },
+  "rules": {
+   "max_ba": {
+    "benign_fpr": 0.782882855872516,
+    "benign_fp": 1227273,
+    "benign_fpr_ci95": [
+     0.7822366259889633,
+     0.7835280405041988
+    ],
+    "dr_by_family": {
+     "SSH-Bruteforce": {
+      "dr": 0.0,
+      "k": 0,
+      "n": 18327,
+      "ci95": [
+       0.0,
+       0.00020126088438316298
+      ],
+      "supported": true
+     },
+     "DoS_attacks-GoldenEye": {
+      "dr": 0.043592142188961645,
+      "k": 233,
+      "n": 5345,
+      "ci95": [
+       0.03827525575885401,
+       0.049414279213660955
+      ],
+      "supported": true
+     },
+     "DoS_attacks-Slowloris": {
+      "dr": 0.6627737226277373,
+      "k": 454,
+      "n": 685,
+      "ci95": [
+       0.6259970312050236,
+       0.6981406766748408
+      ],
+      "supported": true
+     },
+     "DoS_attacks-Hulk": {
+      "dr": 0.6478093774019985,
+      "k": 12642,
+      "n": 19515,
+      "ci95": [
+       0.6410605565402525,
+       0.6545141357209501
+      ],
+      "supported": true
+     },
+     "DDoS_attacks-LOIC-HTTP": {
+      "dr": 0.13550166869224686,
+      "k": 7024,
+      "n": 51837,
+      "ci95": [
+       0.13256615197452315,
+       0.1384780641678972
+      ],
+      "supported": true
+     },
+     "DDOS_attack-LOIC-UDP": {
+      "dr": 1.0,
+      "k": 337,
+      "n": 337,
+      "ci95": [
+       0.9891134621404046,
+       1.0
+      ],
+      "supported": true
+     },
+     "DDOS_attack-HOIC": {
+      "dr": 0.9810262228946042,
+      "k": 46689,
+      "n": 47592,
+      "ci95": [
+       0.9797602172162435,
+       0.9822330608187714
+      ],
+      "supported": true
+     },
+     "Brute_Force_-Web": {
+      "dr": 0.2413793103448276,
+      "k": 42,
+      "n": 174,
+      "ci95": [
+       0.1798402906623398,
+       0.31194728853309206
+      ],
+      "supported": true
+     },
+     "Brute_Force_-XSS": {
+      "dr": 0.0,
+      "k": 0,
+      "n": 13,
+      "ci95": [
+       0.0,
+       0.24705263800047092
+      ],
+      "supported": false
+     },
+     "SQL_Injection": {
+      "dr": 0.8260869565217391,
+      "k": 19,
+      "n": 23,
+      "ci95": [
+       0.6121881100452025,
+       0.9504923546942066
+      ],
+      "supported": false
+     },
+     "Infilteration": {
+      "dr": 0.6920888499835868,
+      "k": 6325,
+      "n": 9139,
+      "ci95": [
+       0.6825096191395166,
+       0.7015455011244545
+      ],
+      "supported": true
+     },
+     "Bot": {
+      "dr": 0.9725776965265083,
+      "k": 532,
+      "n": 547,
+      "ci95": [
+       0.9551739659684443,
+       0.9845724724514668
+      ],
+      "supported": true
+     }
+    },
+    "macro_dr": 0.537674899066047,
+    "macro_dr_families": [
+     "SSH-Bruteforce",
+     "DoS_attacks-GoldenEye",
+     "DoS_attacks-Slowloris",
+     "DoS_attacks-Hulk",
+     "DDoS_attacks-LOIC-HTTP",
+     "DDOS_attack-LOIC-UDP",
+     "DDOS_attack-HOIC",
+     "Brute_Force_-Web",
+     "Infilteration",
+     "Bot"
+    ],
+    "macro_dr_supported": 0.537674899066047,
+    "macro_dr_supported_families": [
+     "SSH-Bruteforce",
+     "DoS_attacks-GoldenEye",
+     "DoS_attacks-Slowloris",
+     "DoS_attacks-Hulk",
+     "DDoS_attacks-LOIC-HTTP",
+     "DDOS_attack-LOIC-UDP",
+     "DDOS_attack-HOIC",
+     "Brute_Force_-Web",
+     "Infilteration",
+     "Bot"
+    ],
+    "dr_all_attacks": 0.48391235817473655,
+    "matched_dr_pooled": {
+     "DoS": 0.5376942167886299
+    }
+   },
+   "fpr_0.001": {
+    "benign_fpr": 0.9999336579416228,
+    "benign_fp": 1567529,
+    "benign_fpr_ci95": [
+     0.9999196160566813,
+     0.9999457934192252
+    ],
+    "dr_by_family": {
+     "SSH-Bruteforce": {
+      "dr": 1.0,
+      "k": 18327,
+      "n": 18327,
+      "ci95": [
+       0.9997987391156168,
+       1.0
+      ],
+      "supported": true
+     },
+     "DoS_attacks-GoldenEye": {
+      "dr": 1.0,
+      "k": 5345,
+      "n": 5345,
+      "ci95": [
+       0.9993100829191263,
+       1.0
+      ],
+      "supported": true
+     },
+     "DoS_attacks-Slowloris": {
+      "dr": 1.0,
+      "k": 685,
+      "n": 685,
+      "ci95": [
+       0.9946292488521086,
+       1.0
+      ],
+      "supported": true
+     },
+     "DoS_attacks-Hulk": {
+      "dr": 0.99072508326928,
+      "k": 19334,
+      "n": 19515,
+      "ci95": [
+       0.9892788668266342,
+       0.9920221110539833
+      ],
+      "supported": true
+     },
+     "DDoS_attacks-LOIC-HTTP": {
+      "dr": 1.0,
+      "k": 51837,
+      "n": 51837,
+      "ci95": [
+       0.9999288394737108,
+       1.0
+      ],
+      "supported": true
+     },
+     "DDOS_attack-LOIC-UDP": {
+      "dr": 1.0,
+      "k": 337,
+      "n": 337,
+      "ci95": [
+       0.9891134621404046,
+       1.0
+      ],
+      "supported": true
+     },
+     "DDOS_attack-HOIC": {
+      "dr": 1.0,
+      "k": 47592,
+      "n": 47592,
+      "ci95": [
+       0.9999224925093635,
+       1.0
+      ],
+      "supported": true
+     },
+     "Brute_Force_-Web": {
+      "dr": 0.8160919540229885,
+      "k": 142,
+      "n": 174,
+      "ci95": [
+       0.7504125448202983,
+       0.8706751939698404
+      ],
+      "supported": true
+     },
+     "Brute_Force_-XSS": {
+      "dr": 1.0,
+      "k": 13,
+      "n": 13,
+      "ci95": [
+       0.752947361999529,
+       1.0
+      ],
+      "supported": false
+     },
+     "SQL_Injection": {
+      "dr": 1.0,
+      "k": 23,
+      "n": 23,
+      "ci95": [
+       0.8518148710847756,
+       1.0
+      ],
+      "supported": false
+     },
+     "Infilteration": {
+      "dr": 0.9962796804902068,
+      "k": 9105,
+      "n": 9139,
+      "ci95": [
+       0.9948050709639104,
+       0.9974222362204784
+      ],
+      "supported": true
+     },
+     "Bot": {
+      "dr": 1.0,
+      "k": 547,
+      "n": 547,
+      "ci95": [
+       0.9932788505203028,
+       1.0
+      ],
+      "supported": true
+     }
+    },
+    "macro_dr": 0.9803096717782476,
+    "macro_dr_families": [
+     "SSH-Bruteforce",
+     "DoS_attacks-GoldenEye",
+     "DoS_attacks-Slowloris",
+     "DoS_attacks-Hulk",
+     "DDoS_attacks-LOIC-HTTP",
+     "DDOS_attack-LOIC-UDP",
+     "DDOS_attack-HOIC",
+     "Brute_Force_-Web",
+     "Infilteration",
+     "Bot"
+    ],
+    "macro_dr_supported": 0.9803096717782476,
+    "macro_dr_supported_families": [
+     "SSH-Bruteforce",
+     "DoS_attacks-GoldenEye",
+     "DoS_attacks-Slowloris",
+     "DoS_attacks-Hulk",
+     "DDoS_attacks-LOIC-HTTP",
+     "DDOS_attack-LOIC-UDP",
+     "DDOS_attack-HOIC",
+     "Brute_Force_-Web",
+     "Infilteration",
+     "Bot"
+    ],
+    "dr_all_attacks": 0.9983912358174737,
+    "matched_dr_pooled": {
+     "DoS": 0.9985555936829169
+    }
+   },
+   "fpr_0.0001": {
+    "benign_fpr": 0.2505828851523284,
+    "benign_fp": 392822,
+    "benign_fpr_ci95": [
+     0.24990466246775261,
+     0.2512620294035437
+    ],
+    "dr_by_family": {
+     "SSH-Bruteforce": {
+      "dr": 0.0,
+      "k": 0,
+      "n": 18327,
+      "ci95": [
+       0.0,
+       0.00020126088438316298
+      ],
+      "supported": true
+     },
+     "DoS_attacks-GoldenEye": {
+      "dr": 0.0411599625818522,
+      "k": 220,
+      "n": 5345,
+      "ci95": [
+       0.035992552693656726,
+       0.04683562230875892
+      ],
+      "supported": true
+     },
+     "DoS_attacks-Slowloris": {
+      "dr": 0.527007299270073,
+      "k": 361,
+      "n": 685,
+      "ci95": [
+       0.4888410190794234,
+       0.5649399992902705
+      ],
+      "supported": true
+     },
+     "DoS_attacks-Hulk": {
+      "dr": 0.5808864975659749,
+      "k": 11336,
+      "n": 19515,
+      "ci95": [
+       0.5739265525409332,
+       0.5878223338878121
+      ],
+      "supported": true
+     },
+     "DDoS_attacks-LOIC-HTTP": {
+      "dr": 0.0003472423172637305,
+      "k": 18,
+      "n": 51837,
+      "ci95": [
+       0.00020581037536762526,
+       0.0005487372610400919
+      ],
+      "supported": true
+     },
+     "DDOS_attack-LOIC-UDP": {
+      "dr": 0.008902077151335312,
+      "k": 3,
+      "n": 337,
+      "ci95": [
+       0.0018395982186574463,
+       0.025793865817788558
+      ],
+      "supported": true
+     },
+     "DDOS_attack-HOIC": {
+      "dr": 0.028471171625483273,
+      "k": 1355,
+      "n": 47592,
+      "ci95": [
+       0.02699527224248042,
+       0.03000495438162706
+      ],
+      "supported": true
+     },
+     "Brute_Force_-Web": {
+      "dr": 0.0,
+      "k": 0,
+      "n": 174,
+      "ci95": [
+       0.0,
+       0.020977306694394248
+      ],
+      "supported": true
+     },
+     "Brute_Force_-XSS": {
+      "dr": 0.0,
+      "k": 0,
+      "n": 13,
+      "ci95": [
+       0.0,
+       0.24705263800047092
+      ],
+      "supported": false
+     },
+     "SQL_Injection": {
+      "dr": 0.043478260869565216,
+      "k": 1,
+      "n": 23,
+      "ci95": [
+       0.0011001686304414997,
+       0.2194866074534804
+      ],
+      "supported": false
+     },
+     "Infilteration": {
+      "dr": 0.3637159426633111,
+      "k": 3324,
+      "n": 9139,
+      "ci95": [
+       0.3538430517932768,
+       0.3736757753454549
+      ],
+      "supported": true
+     },
+     "Bot": {
+      "dr": 0.018281535648994516,
+      "k": 10,
+      "n": 547,
+      "ci95": [
+       0.008800649644093758,
+       0.03336277484584775
+      ],
+      "supported": true
+     }
+    },
+    "macro_dr": 0.1568771728824288,
+    "macro_dr_families": [
+     "SSH-Bruteforce",
+     "DoS_attacks-GoldenEye",
+     "DoS_attacks-Slowloris",
+     "DoS_attacks-Hulk",
+     "DDoS_attacks-LOIC-HTTP",
+     "DDOS_attack-LOIC-UDP",
+     "DDOS_attack-HOIC",
+     "Brute_Force_-Web",
+     "Infilteration",
+     "Bot"
+    ],
+    "macro_dr_supported": 0.1568771728824288,
+    "macro_dr_supported_families": [
+     "SSH-Bruteforce",
+     "DoS_attacks-GoldenEye",
+     "DoS_attacks-Slowloris",
+     "DoS_attacks-Hulk",
+     "DDoS_attacks-LOIC-HTTP",
+     "DDOS_attack-LOIC-UDP",
+     "DDOS_attack-HOIC",
+     "Brute_Force_-Web",
+     "Infilteration",
+     "Bot"
+    ],
+    "dr_all_attacks": 0.10830174423906105,
+    "matched_dr_pooled": {
+     "DoS": 0.10608007277892603
+    }
+   }
+  },
+  "sub_novel_vs_train": {
+   "n": 1717800,
+   "n_benign": 1567226,
+   "n_attack": 150574,
+   "n_nonfinite_scores": 0,
+   "auroc": 0.3603884006196535,
+   "pr_auc": 0.06917545503922931,
+   "families": {
+    "SSH-Bruteforce": {
+     "n": 18327,
+     "supported": true,
+     "auroc_vs_benign": 0.0004821368773006835
+    },
+    "DoS_attacks-GoldenEye": {
+     "n": 5345,
+     "supported": true,
+     "auroc_vs_benign": 0.048648676289263885
+    },
+    "DoS_attacks-Slowloris": {
+     "n": 685,
+     "supported": true,
+     "auroc_vs_benign": 0.5722796029371009
+    },
+    "DoS_attacks-Hulk": {
+     "n": 19514,
+     "supported": true,
+     "auroc_vs_benign": 0.5727562881020096
+    },
+    "DDoS_attacks-LOIC-HTTP": {
+     "n": 51837,
+     "supported": true,
+     "auroc_vs_benign": 0.13636659657963093
+    },
+    "DDOS_attack-LOIC-UDP": {
+     "n": 337,
+     "supported": true,
+     "auroc_vs_benign": 0.739498543422359
+    },
+    "DDOS_attack-HOIC": {
+     "n": 47592,
+     "supported": true,
+     "auroc_vs_benign": 0.666275313592899
+    },
+    "Brute_Force_-Web": {
+     "n": 126,
+     "supported": true,
+     "auroc_vs_benign": 0.06605712035656408
+    },
+    "Brute_Force_-XSS": {
+     "n": 12,
+     "supported": false,
+     "auroc_vs_benign": 0.11335817233762072
+    },
+    "SQL_Injection": {
+     "n": 22,
+     "supported": false,
+     "auroc_vs_benign": 0.34871537063227986
+    },
+    "Infilteration": {
+     "n": 6230,
+     "supported": true,
+     "auroc_vs_benign": 0.4875564393202668
+    },
+    "Bot": {
+     "n": 547,
+     "supported": true,
+     "auroc_vs_benign": 0.6311319061347559
+    }
+   },
+   "matched": {
+    "DoS": {
+     "members": [
+      "DoS_attacks-GoldenEye",
+      "DoS_attacks-Slowloris",
+      "DoS_attacks-SlowHTTPTest",
+      "DoS_attacks-Hulk",
+      "DDoS_attacks-LOIC-HTTP",
+      "DDOS_attack-LOIC-UDP",
+      "DDOS_attack-HOIC"
+     ],
+     "members_supported": [
+      "DoS_attacks-GoldenEye",
+      "DoS_attacks-Slowloris",
+      "DoS_attacks-Hulk",
+      "DDoS_attacks-LOIC-HTTP",
+      "DDOS_attack-LOIC-UDP",
+      "DDOS_attack-HOIC"
+     ],
+     "n": 125310,
+     "auroc_vs_benign_pooled": 0.4058433158514529
+    }
+   },
+   "rules": {
+    "max_ba": {
+     "benign_fpr": 0.782879431556138,
+     "benign_fp": 1226949,
+     "benign_fpr_ci95": [
+      0.7822331139855206,
+      0.7835247036160105
+     ],
+     "dr_by_family": {
+      "SSH-Bruteforce": {
+       "dr": 0.0,
+       "k": 0,
+       "n": 18327,
+       "ci95": [
+        0.0,
+        0.00020126088438316298
+       ],
+       "supported": true
+      },
+      "DoS_attacks-GoldenEye": {
+       "dr": 0.043592142188961645,
+       "k": 233,
+       "n": 5345,
+       "ci95": [
+        0.03827525575885401,
+        0.049414279213660955
+       ],
+       "supported": true
+      },
+      "DoS_attacks-Slowloris": {
+       "dr": 0.6627737226277373,
+       "k": 454,
+       "n": 685,
+       "ci95": [
+        0.6259970312050236,
+        0.6981406766748408
+       ],
+       "supported": true
+      },
+      "DoS_attacks-Hulk": {
+       "dr": 0.647842574561853,
+       "k": 12642,
+       "n": 19514,
+       "ci95": [
+        0.641093718758174,
+        0.6545473556577559
+       ],
+       "supported": true
+      },
+      "DDoS_attacks-LOIC-HTTP": {
+       "dr": 0.13550166869224686,
+       "k": 7024,
+       "n": 51837,
+       "ci95": [
+        0.13256615197452315,
+        0.1384780641678972
+       ],
+       "supported": true
+      },
+      "DDOS_attack-LOIC-UDP": {
+       "dr": 1.0,
+       "k": 337,
+       "n": 337,
+       "ci95": [
+        0.9891134621404046,
+        1.0
+       ],
+       "supported": true
+      },
+      "DDOS_attack-HOIC": {
+       "dr": 0.9810262228946042,
+       "k": 46689,
+       "n": 47592,
+       "ci95": [
+        0.9797602172162435,
+        0.9822330608187714
+       ],
+       "supported": true
+      },
+      "Brute_Force_-Web": {
+       "dr": 0.10317460317460317,
+       "k": 13,
+       "n": 126,
+       "ci95": [
+        0.056090419103411795,
+        0.16996859640637108
+       ],
+       "supported": true
+      },
+      "Brute_Force_-XSS": {
+       "dr": 0.0,
+       "k": 0,
+       "n": 12,
+       "ci95": [
+        0.0,
+        0.2646484693970512
+       ],
+       "supported": false
+      },
+      "SQL_Injection": {
+       "dr": 0.8636363636363636,
+       "k": 19,
+       "n": 22,
+       "ci95": [
+        0.6508779027425919,
+        0.9709441488712534
+       ],
+       "supported": false
+      },
+      "Infilteration": {
+       "dr": 0.7955056179775281,
+       "k": 4956,
+       "n": 6230,
+       "ci95": [
+        0.7852727219748059,
+        0.8054611013470969
+       ],
+       "supported": true
+      },
+      "Bot": {
+       "dr": 0.9725776965265083,
+       "k": 532,
+       "n": 547,
+       "ci95": [
+        0.9551739659684443,
+        0.9845724724514668
+       ],
+       "supported": true
+      }
+     },
+     "macro_dr": 0.5341994248644042,
+     "macro_dr_families": [
+      "SSH-Bruteforce",
+      "DoS_attacks-GoldenEye",
+      "DoS_attacks-Slowloris",
+      "DoS_attacks-Hulk",
+      "DDoS_attacks-LOIC-HTTP",
+      "DDOS_attack-LOIC-UDP",
+      "DDOS_attack-HOIC",
+      "Brute_Force_-Web",
+      "Infilteration",
+      "Bot"
+     ],
+     "macro_dr_supported": 0.5341994248644042,
+     "macro_dr_supported_families": [
+      "SSH-Bruteforce",
+      "DoS_attacks-GoldenEye",
+      "DoS_attacks-Slowloris",
+      "DoS_attacks-Hulk",
+      "DDoS_attacks-LOIC-HTTP",
+      "DDOS_attack-LOIC-UDP",
+      "DDOS_attack-HOIC",
+      "Brute_Force_-Web",
+      "Infilteration",
+      "Bot"
+     ],
+     "dr_all_attacks": 0.4841406882994408,
+     "matched_dr_pooled": {
+      "DoS": 0.5376985077009018
+     }
+    },
+    "fpr_0.001": {
+     "benign_fpr": 0.999933640712954,
+     "benign_fp": 1567122,
+     "benign_fpr_ci95": [
+      0.9999195951815586,
+      0.9999457793419924
+     ],
+     "dr_by_family": {
+      "SSH-Bruteforce": {
+       "dr": 1.0,
+       "k": 18327,
+       "n": 18327,
+       "ci95": [
+        0.9997987391156168,
+        1.0
+       ],
+       "supported": true
+      },
+      "DoS_attacks-GoldenEye": {
+       "dr": 1.0,
+       "k": 5345,
+       "n": 5345,
+       "ci95": [
+        0.9993100829191263,
+        1.0
+       ],
+       "supported": true
+      },
+      "DoS_attacks-Slowloris": {
+       "dr": 1.0,
+       "k": 685,
+       "n": 685,
+       "ci95": [
+        0.9946292488521086,
+        1.0
+       ],
+       "supported": true
+      },
+      "DoS_attacks-Hulk": {
+       "dr": 0.9907246079737624,
+       "k": 19333,
+       "n": 19514,
+       "ci95": [
+        0.9892783178205514,
+        0.9920217019680262
+       ],
+       "supported": true
+      },
+      "DDoS_attacks-LOIC-HTTP": {
+       "dr": 1.0,
+       "k": 51837,
+       "n": 51837,
+       "ci95": [
+        0.9999288394737108,
+        1.0
+       ],
+       "supported": true
+      },
+      "DDOS_attack-LOIC-UDP": {
+       "dr": 1.0,
+       "k": 337,
+       "n": 337,
+       "ci95": [
+        0.9891134621404046,
+        1.0
+       ],
+       "supported": true
+      },
+      "DDOS_attack-HOIC": {
+       "dr": 1.0,
+       "k": 47592,
+       "n": 47592,
+       "ci95": [
+        0.9999224925093635,
+        1.0
+       ],
+       "supported": true
+      },
+      "Brute_Force_-Web": {
+       "dr": 0.746031746031746,
+       "k": 94,
+       "n": 126,
+       "ci95": [
+        0.6607931544018073,
+        0.8193498720888435
+       ],
+       "supported": true
+      },
+      "Brute_Force_-XSS": {
+       "dr": 1.0,
+       "k": 12,
+       "n": 12,
+       "ci95": [
+        0.7353515306029488,
+        1.0
+       ],
+       "supported": false
+      },
+      "SQL_Injection": {
+       "dr": 1.0,
+       "k": 22,
+       "n": 22,
+       "ci95": [
+        0.8456274871844254,
+        1.0
+       ],
+       "supported": false
+      },
+      "Infilteration": {
+       "dr": 0.9945425361155699,
+       "k": 6196,
+       "n": 6230,
+       "ci95": [
+        0.9923820158975448,
+        0.9962176744239692
+       ],
+       "supported": true
+      },
+      "Bot": {
+       "dr": 1.0,
+       "k": 547,
+       "n": 547,
+       "ci95": [
+        0.9932788505203028,
+        1.0
+       ],
+       "supported": true
+      }
+     },
+     "macro_dr": 0.9731298890121078,
+     "macro_dr_families": [
+      "SSH-Bruteforce",
+      "DoS_attacks-GoldenEye",
+      "DoS_attacks-Slowloris",
+      "DoS_attacks-Hulk",
+      "DDoS_attacks-LOIC-HTTP",
+      "DDOS_attack-LOIC-UDP",
+      "DDOS_attack-HOIC",
+      "Brute_Force_-Web",
+      "Infilteration",
+      "Bot"
+     ],
+     "macro_dr_supported": 0.9731298890121078,
+     "macro_dr_supported_families": [
+      "SSH-Bruteforce",
+      "DoS_attacks-GoldenEye",
+      "DoS_attacks-Slowloris",
+      "DoS_attacks-Hulk",
+      "DDoS_attacks-LOIC-HTTP",
+      "DDOS_attack-LOIC-UDP",
+      "DDOS_attack-HOIC",
+      "Brute_Force_-Web",
+      "Infilteration",
+      "Bot"
+     ],
+     "dr_all_attacks": 0.9983596105569355,
+     "matched_dr_pooled": {
+      "DoS": 0.9985555821562525
+     }
+    },
+    "fpr_0.0001": {
+     "benign_fpr": 0.25053948824228284,
+     "benign_fp": 392652,
+     "benign_fpr_ci95": [
+      0.24986121670608463,
+      0.2512186817449421
+     ],
+     "dr_by_family": {
+      "SSH-Bruteforce": {
+       "dr": 0.0,
+       "k": 0,
+       "n": 18327,
+       "ci95": [
+        0.0,
+        0.00020126088438316298
+       ],
+       "supported": true
+      },
+      "DoS_attacks-GoldenEye": {
+       "dr": 0.0411599625818522,
+       "k": 220,
+       "n": 5345,
+       "ci95": [
+        0.035992552693656726,
+        0.04683562230875892
+       ],
+       "supported": true
+      },
+      "DoS_attacks-Slowloris": {
+       "dr": 0.527007299270073,
+       "k": 361,
+       "n": 685,
+       "ci95": [
+        0.4888410190794234,
+        0.5649399992902705
+       ],
+       "supported": true
+      },
+      "DoS_attacks-Hulk": {
+       "dr": 0.5809162652454648,
+       "k": 11336,
+       "n": 19514,
+       "ci95": [
+        0.5739562049803186,
+        0.5878522066949814
+       ],
+       "supported": true
+      },
+      "DDoS_attacks-LOIC-HTTP": {
+       "dr": 0.0003472423172637305,
+       "k": 18,
+       "n": 51837,
+       "ci95": [
+        0.00020581037536762526,
+        0.0005487372610400919
+       ],
+       "supported": true
+      },
+      "DDOS_attack-LOIC-UDP": {
+       "dr": 0.008902077151335312,
+       "k": 3,
+       "n": 337,
+       "ci95": [
+        0.0018395982186574463,
+        0.025793865817788558
+       ],
+       "supported": true
+      },
+      "DDOS_attack-HOIC": {
+       "dr": 0.028471171625483273,
+       "k": 1355,
+       "n": 47592,
+       "ci95": [
+        0.02699527224248042,
+        0.03000495438162706
+       ],
+       "supported": true
+      },
+      "Brute_Force_-Web": {
+       "dr": 0.0,
+       "k": 0,
+       "n": 126,
+       "ci95": [
+        0.0,
+        0.028852406856721004
+       ],
+       "supported": true
+      },
+      "Brute_Force_-XSS": {
+       "dr": 0.0,
+       "k": 0,
+       "n": 12,
+       "ci95": [
+        0.0,
+        0.2646484693970512
+       ],
+       "supported": false
+      },
+      "SQL_Injection": {
+       "dr": 0.045454545454545456,
+       "k": 1,
+       "n": 22,
+       "ci95": [
+        0.0011501475265735751,
+        0.22844439766763341
+       ],
+       "supported": false
+      },
+      "Infilteration": {
+       "dr": 0.3526484751203852,
+       "k": 2197,
+       "n": 6230,
+       "ci95": [
+        0.3407751120423505,
+        0.36465994284987097
+       ],
+       "supported": true
+      },
+      "Bot": {
+       "dr": 0.018281535648994516,
+       "k": 10,
+       "n": 547,
+       "ci95": [
+        0.008800649644093758,
+        0.03336277484584775
+       ],
+       "supported": true
+      }
+     },
+     "macro_dr": 0.15577340289608518,
+     "macro_dr_families": [
+      "SSH-Bruteforce",
+      "DoS_attacks-GoldenEye",
+      "DoS_attacks-Slowloris",
+      "DoS_attacks-Hulk",
+      "DDoS_attacks-LOIC-HTTP",
+      "DDOS_attack-LOIC-UDP",
+      "DDOS_attack-HOIC",
+      "Brute_Force_-Web",
+      "Infilteration",
+      "Bot"
+     ],
+     "macro_dr_supported": 0.15577340289608518,
+     "macro_dr_supported_families": [
+      "SSH-Bruteforce",
+      "DoS_attacks-GoldenEye",
+      "DoS_attacks-Slowloris",
+      "DoS_attacks-Hulk",
+      "DDoS_attacks-LOIC-HTTP",
+      "DDOS_attack-LOIC-UDP",
+      "DDOS_attack-HOIC",
+      "Brute_Force_-Web",
+      "Infilteration",
+      "Bot"
+     ],
+     "dr_all_attacks": 0.10294605974471024,
+     "matched_dr_pooled": {
+      "DoS": 0.10608091932008619
+     }
+    }
+   },
+   "definition": "test-window flows whose feature vector never occurs in the target TRAIN window"
+  }
+ },
+ "test_inference_seconds": 6.7,
+ "notes": [],
+ "env": {
+  "python": "3.14.7",
+  "platform": "Windows-11-10.0.26340-SP0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1",
+  "xgboost": "3.4.1",
+  "lightgbm": "4.7.0",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "cublas_workspace": ":4096:8",
+  "git_commit": "6cbe668c7ee5d566ad6ac093755b4476508fa1a3"
+ },
+ "seconds": 19.6
+}

@@ -1,0 +1,104 @@
+{
+ "paper": "[8] Fu et al. 2022 DLNID",
+ "data": "NSL-KDD KDDTrain+ -> KDDTest+ (Zenodo mirror)",
+ "published": {
+  "accuracy": 0.9073,
+  "f1_normal_pos": 0.8965
+ },
+ "runs": [
+  {
+   "seed": 0,
+   "accuracy": 0.7979063165365508,
+   "f1_attack_pos": 0.7991004497751124,
+   "f1_normal_pos": 0.7966979027219991,
+   "dr": 0.7060702875399361,
+   "fpr": 0.08073318916692411,
+   "epochs": 38,
+   "best_epoch": 21,
+   "seconds": 76,
+   "paper_protocol_emulation": {
+    "ckpt_on_test": 0.7979063165365508,
+    "own_test_norm": 0.7952448545067423,
+    "ckpt_on_test_and_own_norm": 0.7952448545067423,
+    "best_test_epoch": 21
+   }
+  },
+  {
+   "seed": 1,
+   "accuracy": 0.795111781405252,
+   "f1_attack_pos": 0.7951935440961291,
+   "f1_normal_pos": 0.7950299534058132,
+   "dr": 0.6987454219590119,
+   "fpr": 0.07754093296261971,
+   "epochs": 39,
+   "best_epoch": 34,
+   "seconds": 85,
+   "paper_protocol_emulation": {
+    "ckpt_on_test": 0.8102377572746629,
+    "own_test_norm": 0.7936036195883606,
+    "ckpt_on_test_and_own_norm": 0.8085078069552875,
+    "best_test_epoch": 32
+   }
+  },
+  {
+   "seed": 2,
+   "accuracy": 0.8080642299503193,
+   "f1_attack_pos": 0.8106262856142501,
+   "f1_normal_pos": 0.8054318989163182,
+   "dr": 0.7216551079248812,
+   "fpr": 0.07774688497580064,
+   "epochs": 42,
+   "best_epoch": 39,
+   "seconds": 61,
+   "paper_protocol_emulation": {
+    "ckpt_on_test": 0.8328158268275373,
+    "own_test_norm": 0.8070440028388929,
+    "ckpt_on_test_and_own_norm": 0.8323722498225692,
+    "best_test_epoch": 33
+   }
+  },
+  {
+   "seed": 3,
+   "accuracy": 0.816625266146203,
+   "f1_attack_pos": 0.8212092379551942,
+   "f1_normal_pos": 0.8118000546298826,
+   "dr": 0.7398114236733422,
+   "fpr": 0.08186592523941921,
+   "epochs": 43,
+   "best_epoch": 38,
+   "seconds": 84,
+   "paper_protocol_emulation": {
+    "ckpt_on_test": 0.8221699787083038,
+    "own_test_norm": 0.8167139815471965,
+    "ckpt_on_test_and_own_norm": 0.8211497515968772,
+    "best_test_epoch": 32
+   }
+  },
+  {
+   "seed": 4,
+   "accuracy": 0.8034066713981547,
+   "f1_attack_pos": 0.8066655034025475,
+   "f1_normal_pos": 0.8000360945677676,
+   "dr": 0.7204862463960103,
+   "fpr": 0.08701472556894244,
+   "epochs": 45,
+   "best_epoch": 40,
+   "seconds": 78,
+   "paper_protocol_emulation": {
+    "ckpt_on_test": 0.8140081618168914,
+    "own_test_norm": 0.8060237757274663,
+    "ckpt_on_test_and_own_norm": 0.8142299503193754,
+    "best_test_epoch": 44
+   }
+  }
+ ],
+ "accuracy_mean": 0.8042228530872959,
+ "accuracy_sd": 0.008546233667959431,
+ "gap_to_published_pp": -10.307714691270409,
+ "emulation_mean": {
+  "ckpt_on_test": 0.8154276082327894,
+  "own_test_norm": 0.8037260468417318,
+  "ckpt_on_test_and_own_norm": 0.8143009226401704
+ },
+ "protocol_notes": "ADASYN on training split only; min-max fitted on training data; 10 percent validation held out of KDDTrain+ (paper selected on KDDTest+); n_inputs=122"
+}

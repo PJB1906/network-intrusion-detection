@@ -1,0 +1,350 @@
+"""Attribution sanity checks (docs/PREREGISTRATION.md s5 "Attribution validity checks"; docs/DEVIATIONS.md D15).
+
+Protocol clean_temporal, seeds 0-4, the main study's explain set and benign-only backgrounds (train.attribution,
+rng 1000 + seed). Checks:
+  randomisation  weight-randomised deep models (6 hybrids + mlp_tuned; 3 draws, torch seed 20000 + 100*seed + draw)
+                 and label-shuffled XGBoost (training labels permuted, rng 30000 + seed; val/early stopping unchanged)
+  cascade        cascading randomisation (output -> input, by top-level module), 6 hybrids, seed 0 (descriptive)
+  background     trained models with 3 stratified backgrounds of 200 real training flows (rng 40000 + seed)
+  support        on-support diagnostic of the composite samples (data only)
+Every check first recomputes the trained model's shares and requires them to match metrics.json within 1e-3.
+Outputs: experiments/attrib_checks/<check>/<model>/seed<k>.json (atomic; finished files are skipped) and
+experiments/attrib_checks/summary.json (+ .md) from `--summarise`, which applies the D15 pass rules.
+Usage: python -m src.attrib_checks [--checks ...] [--models ...] [--seeds ...] [--summarise]
+"""
+from __future__ import annotations
+import argparse, json, os, pathlib, platform, time
+import numpy as np
+import torch
+
+from . import train as T
+from .data import prepare
+from .decision import log_softmax
+from .models_dl import REGISTRY as DL, build as build_dl, HYBRIDS
+from .protocol import PROTOCOLS
+from .indomain import _pad, _margin_logp
+
+PROT = "clean_temporal"
+OUT = T.ROOT / "experiments" / "attrib_checks"
+DL_MODELS = HYBRIDS + ["mlp_tuned"]
+TAB_MODELS = ["xgboost", "lightgbm", "logistic_regression"]
+SEEDS = [0, 1, 2, 3, 4]
+DRAWS = 3
+RELOAD_TOL = 1e-3
+DROP_MIN = 0.10           # D15 (b): one-sided 95% t lower bound of the mean TTL-share drop must exceed this
+T95_DF4 = 2.131846786326649
+
+
+def _env():
+    import xgboost, lightgbm, sklearn
+    return dict(python=platform.python_version(), numpy=np.__version__, torch=torch.__version__,
+                xgboost=xgboost.__version__, lightgbm=lightgbm.__version__, sklearn=sklearn.__version__,
+                gpu=torch.cuda.get_device_name(0) if torch.cuda.is_available() else None)
+
+
+def _save(obj, path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(obj, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
+    os.replace(tmp, path)
+
+
+def _metrics(model, seed):
+    return json.load(open(T.RESULTS / PROT / model / f"seed{seed}" / "metrics.json"))
+
+
+def load_trained(model, seed):
+    """(logp fn, metrics.json) for a saved clean_temporal model (same loaders as indomain.frozen_scorer)."""
+    sd = T.RESULTS / PROT / model / f"seed{seed}"
+    m = _metrics(model, seed)
+    info, meta = m["train_info"], m["data"]
+    C, k = len(meta["classes"]), len(meta["features"])
+    present = np.flatnonzero(np.asarray(meta["class_counts_train"]) > 0)
+    if model in DL:
+        net = build_dl(model, k, C, info["config"])
+        net.load_state_dict(torch.load(sd / "model.pt", map_location="cpu", weights_only=True))
+        return T.DLModel(net.to("cuda")).logp, m, net
+    if model == "xgboost":
+        import xgboost as xgb
+        bst = xgb.Booster(); bst.load_model(str(sd / "model.xgb.json")); bst.set_param({"device": "cuda"})
+        n = int(info["n_trees"])
+        return (lambda x: _pad(_margin_logp(bst.inplace_predict(np.ascontiguousarray(x), iteration_range=(0, n),
+                                                                predict_type="margin")), present, C)), m, None
+    if model == "lightgbm":
+        import lightgbm as lgb
+        bst = lgb.Booster(model_file=str(sd / "model.lgb.txt"))
+        n = info.get("n_trees"); n = int(n) if n and int(n) > 0 else None
+        return (lambda x: _pad(_margin_logp(bst.predict(x, raw_score=True, num_iteration=n)), present, C)), m, None
+    if model == "logistic_regression":
+        with np.load(sd / "model.lr.npz") as z:
+            W, b, pl = z["W"], z["b"], z["present"]
+        return (lambda x: _pad(log_softmax(np.asarray(x, np.float64) @ W + b), pl, C)), m, None
+    raise KeyError(model)
+
+
+def _explain_and_backgrounds(d, seed, mode):
+    """Explain idx exactly as train.attribution (rng 1000 + seed); 3 backgrounds: 'benign' = the main study's draws
+    (same rng stream), 'stratified' = class-proportional real training flows (rng 40000 + seed)."""
+    part = "inperiod" if "x_inperiod" in d else "test"
+    y, syn = d[f"y_{part}"], d[f"synthetic_{part}"]
+    rng = np.random.default_rng(1000 + seed)
+    ben, att = np.where((y == 0) & ~syn)[0], np.where((y != 0) & ~syn)[0]
+    idx = np.concatenate([rng.choice(ben, min(250, len(ben)), replace=False),
+                          rng.choice(att, min(250, len(att)), replace=False)])
+    real = ~d["synthetic_train"]
+    if mode == "benign":
+        tr_ben = np.where((d["y_train"] == 0) & real)[0]
+        bgs = [rng.choice(tr_ben, 200, replace=False) for _ in range(3)]
+    else:
+        rb = np.random.default_rng(40000 + seed)
+        yt = d["y_train"]
+        cls, cnt = np.unique(yt[real], return_counts=True)
+        q = 200 * cnt / cnt.sum()
+        n = np.floor(q).astype(int)
+        n[np.argsort(-(q - n))[:200 - n.sum()]] += 1                     # largest remainder -> exactly 200
+        bgs = []
+        for _ in range(3):
+            parts = [rb.choice(np.where((yt == c) & real)[0], k, replace=False) for c, k in zip(cls, n) if k > 0]
+            bgs.append(np.concatenate(parts))
+    return part, idx, bgs
+
+
+def _groups(d):
+    feats = d["meta"]["features"]
+    from . import store
+    from .protocol import NEGCTL_COL
+    g = {k: [] for k in ("identifiers", "ttl", "sep", "negctl", "behavioural")}
+    for j, f in enumerate(feats):
+        if f in set(store.ID_ENC): g["identifiers"].append(j)
+        elif f in T.ARTIFACT_GROUPS["ttl"]: g["ttl"].append(j)
+        elif f in T.ARTIFACT_GROUPS["sep"]: g["sep"].append(j)
+        elif f == NEGCTL_COL: g["negctl"].append(j)
+        else: g["behavioural"].append(j)
+    return g
+
+
+def attribute(logp, d, seed, mode="benign"):
+    """Mirror of train.attribution with a selectable background; 'benign' reproduces it exactly."""
+    part, idx, bgs = _explain_and_backgrounds(d, seed, mode)
+    xe, a = d[f"x_{part}"][idx], d[f"y_{part}"][idx] != 0
+    gmap = _groups(d)
+    pa = lambda z: -np.expm1(logp(z)[:, 0])
+    shares = []
+    for bi in bgs:
+        phi, names = T.group_shapley(pa, xe, d["x_train"][bi], gmap)
+        tot = np.abs(phi[a]).sum()
+        shares.append({g: (float(np.abs(phi[a, i]).sum() / tot) if tot > 0 else None) for i, g in enumerate(names)})
+    groups = [g for g in shares[0]]
+    mean = {g: float(np.mean([s[g] for s in shares if s[g] is not None])) if any(s[g] is not None for s in shares)
+            else None for g in groups}
+    return dict(background=mode, share_attack_mean=mean, per_background=shares)
+
+
+def _reload_ok(m, recomputed):
+    saved = m["metrics"]["attribution"]["share_attack_mean"]
+    diff = max(abs(saved[g] - recomputed[g]) for g in saved)
+    return dict(ok=bool(diff <= RELOAD_TOL), max_abs_diff=float(diff), tolerance=RELOAD_TOL, saved=saved)
+
+
+def _done(path):
+    return path.exists()
+
+
+def _reset(module, seed):
+    torch.manual_seed(seed)
+    for sub in module.modules():
+        if hasattr(sub, "reset_parameters"):
+            sub.reset_parameters()
+
+
+def run_seed(seed, checks, models):
+    t0 = time.time()
+    T.set_seed(seed)
+    d = prepare(PROTOCOLS[PROT], seed)
+    C = len(d["meta"]["classes"])
+    print(f"[seed {seed}] data ready ({time.time() - t0:.0f}s)", flush=True)
+    if "support" in checks:
+        f = OUT / "support" / f"seed{seed}.json"
+        if not _done(f):
+            _save(dict(seed=seed, **support(d, seed), env=_env()), f)
+    for model in models:
+        need = []
+        if "randomisation" in checks and (model in DL_MODELS or model == "xgboost"):
+            need.append("randomisation")
+        if "background" in checks:
+            need.append("background")
+        if "cascade" in checks and model in HYBRIDS and seed == 0:
+            need.append("cascade")
+        need = [c for c in need if not _done(OUT / c / model / f"seed{seed}.json")]
+        if not need:
+            continue
+        ts = time.time()
+        logp, m, net = load_trained(model, seed)
+        trained = attribute(logp, d, seed, "benign")
+        rel = _reload_ok(m, trained["share_attack_mean"])
+        print(f"  {model} s{seed}: reload ok={rel['ok']} (max diff {rel['max_abs_diff']:.2e})", flush=True)
+        base = dict(protocol=PROT, model=model, seed=seed, trained=trained, reload_check=rel, env=_env())
+        if not rel["ok"]:
+            _save(dict(base, error="reload check failed; check not run"), OUT / "errors" / model / f"seed{seed}.json")
+            continue
+        for c in need:
+            t1 = time.time()
+            if c == "background":
+                res = dict(base, check=c, stratified=attribute(logp, d, seed, "stratified"))
+            elif c == "randomisation" and model in DL:
+                k = len(m["data"]["features"])
+                draws = []
+                for r in range(DRAWS):
+                    ts_ = 20000 + 100 * seed + r
+                    torch.manual_seed(ts_)
+                    rnet = build_dl(model, k, C, m["train_info"]["config"]).to("cuda")
+                    draws.append(dict(torch_seed=ts_, **attribute(T.DLModel(rnet).logp, d, seed, "benign")))
+                res = dict(base, check=c, kind="weight_randomised", draws=draws)
+            elif c == "randomisation":                                  # label-shuffled XGBoost
+                d2 = dict(d)
+                d2["y_train"] = np.random.default_rng(30000 + seed).permutation(d["y_train"])
+                T.set_seed(seed)
+                M, info = T.fit_tab("xgboost", d2, m["train_info"]["config"], seed, C)
+                draws = [dict(label_rng=30000 + seed, n_trees=info.get("n_trees"), **attribute(M.logp, d, seed, "benign"))]
+                res = dict(base, check=c, kind="label_shuffled", draws=draws)
+            elif c == "cascade":
+                steps, children = [], [n for n, mod in net.named_children() if any(True for _ in mod.parameters())]
+                for j, name in enumerate(reversed(children)):
+                    _reset(getattr(net, name), 25000 + j)
+                    net.to("cuda")
+                    steps.append(dict(randomised_upto=name, n_randomised=j + 1,
+                                      **attribute(T.DLModel(net).logp, d, seed, "benign")))
+                res = dict(base, check=c, module_order_output_to_input=list(reversed(children)), steps=steps)
+            res["seconds"] = round(time.time() - t1, 1)
+            _save(res, OUT / c / model / f"seed{seed}.json")
+            print(f"    {c}: {res['seconds']}s", flush=True)
+        print(f"  {model} s{seed} done ({time.time() - ts:.0f}s)", flush=True)
+        del net
+        torch.cuda.empty_cache()
+
+
+def support(d, seed):
+    """Fraction of composite samples whose (TTL tuple, explained-flow label) never occurs in real training flows."""
+    gmap = _groups(d)
+    tc = gmap["ttl"]
+    if not tc:
+        return dict(note="no TTL feature selected")
+    real = ~d["synthetic_train"]
+    key = lambda X: [r.tobytes() for r in np.ascontiguousarray(X[:, tc], np.float32)]
+    seen = set(zip(key(d["x_train"][real]), d["y_train"][real].tolist()))
+    out = {}
+    for mode in ("benign", "stratified"):
+        part, idx, bgs = _explain_and_backgrounds(d, seed, mode)
+        xe, ye = d[f"x_{part}"][idx], d[f"y_{part}"][idx]
+        ke = key(xe)
+        own = np.array([(k, int(y)) not in seen for k, y in zip(ke, ye)])      # TTL from the explained flow
+        from_bg = []
+        for bi in bgs:
+            kb = key(d["x_train"][bi])
+            from_bg.append(np.array([[(kbj, int(y)) not in seen for kbj in kb] for y in ye]))   # (n_explain, 200)
+        fb = np.mean([x.mean() for x in from_bg])
+        att = ye != 0
+        out[mode] = dict(off_support_ttl_from_explained=float(own.mean()),
+                         off_support_ttl_from_background=float(fb),
+                         off_support_ttl_from_background_attack_rows=float(np.mean([x[att].mean() for x in from_bg])),
+                         off_support_all_composites=float(0.5 * own.mean() + 0.5 * fb),
+                         note="half of the 2^G coalitions take TTL from the explained flow, half from the background")
+    return dict(ttl_columns=[d["meta"]["features"][j] for j in tc], **out)
+
+
+# ======================================================================================== summary (D15 rules)
+def _spearman(a, b):
+    from scipy.stats import spearmanr
+    return float(spearmanr(a, b).statistic)
+
+
+def summarise():
+    res = dict(rule="docs/DEVIATIONS.md D15", models={}, background={}, support={}, cascade={})
+    for model in DL_MODELS + ["xgboost"]:
+        fs = [OUT / "randomisation" / model / f"seed{s}.json" for s in SEEDS]
+        if not all(f.exists() for f in fs):
+            res["models"][model] = dict(status="incomplete", n_seeds=sum(f.exists() for f in fs)); continue
+        R = [json.load(open(f)) for f in fs]
+        groups = [g for g in R[0]["trained"]["share_attack_mean"] if R[0]["trained"]["share_attack_mean"][g] is not None]
+        tr = np.array([[r["trained"]["share_attack_mean"][g] for g in groups] for r in R])
+        rd = np.array([[[dr["share_attack_mean"][g] if dr["share_attack_mean"][g] is not None else np.nan
+                         for g in groups] for dr in r["draws"]] for r in R])                  # seeds x draws x G
+        tr_m, rd_m = tr.mean(0), np.nanmean(rd, (0, 1))
+        rho = _spearman(tr_m, rd_m)
+        it = groups.index("ttl")
+        drop = tr[:, it] - np.nanmean(rd[:, :, it], 1)
+        lb = drop.mean() - T95_DF4 * drop.std(ddof=1) / np.sqrt(len(drop))
+        top = np.nanargmax(np.nan_to_num(rd, nan=-1), 2) == it
+        res["models"][model] = dict(
+            kind=R[0]["kind"], groups=groups, trained_mean=dict(zip(groups, tr_m.round(4))),
+            randomised_mean=dict(zip(groups, rd_m.round(4))), spearman_rho=rho, rule_a_rho_le_0_5=bool(rho <= 0.5),
+            ttl_drop_per_seed=drop.round(4).tolist(), ttl_drop_mean=float(drop.mean()), ttl_drop_lb95=float(lb),
+            rule_b_lb_gt_0_10=bool(lb > DROP_MIN), passed=bool(rho <= 0.5 and lb > DROP_MIN),
+            ttl_top_rate_randomised=float(top.mean()),
+            tvd=float(0.5 * np.abs(tr_m - rd_m).sum()),
+            reload_max_abs_diff=max(r["reload_check"]["max_abs_diff"] for r in R),
+            n_trees_label_shuffled=[dr.get("n_trees") for r in R for dr in r["draws"]] if model == "xgboost" else None)
+    hy = [res["models"][h].get("passed") for h in HYBRIDS]
+    n_fail = sum(p is False for p in hy)
+    res["hybrids_passed"] = sum(p is True for p in hy)
+    res["hybrids_complete"] = all(p is not None for p in hy)
+    res["title_consequence"] = (None if not res["hybrids_complete"] else
+                                "keep title (all hybrids pass)" if n_fail == 0 else
+                                "keep title with 1 failure reported, claim restricted" if n_fail == 1 else
+                                "title not supported: switch to re-evaluation-first title")
+    xg = res["models"].get("xgboost", {})
+    res["trees_same_shortcut_claim"] = None if "passed" not in xg else ("supported" if xg["passed"] else "drop")
+    for model in DL_MODELS + TAB_MODELS:
+        fs = [OUT / "background" / model / f"seed{s}.json" for s in SEEDS]
+        if not all(f.exists() for f in fs):
+            res["background"][model] = dict(status="incomplete"); continue
+        R = [json.load(open(f)) for f in fs]
+        g = [k for k, v in R[0]["trained"]["share_attack_mean"].items() if v is not None]
+        b = {k: float(np.mean([r["trained"]["share_attack_mean"][k] for r in R])) for k in g}
+        s = {k: float(np.mean([r["stratified"]["share_attack_mean"][k] or 0 for r in R])) for k in g}
+        res["background"][model] = dict(benign=b, stratified=s, ttl_largest_stratified=max(s, key=s.get) == "ttl",
+                                        ttl_share_delta=s["ttl"] - b["ttl"])
+    res["background_robust"] = all(v.get("ttl_largest_stratified") for v in res["background"].values())
+    for s in SEEDS:
+        f = OUT / "support" / f"seed{s}.json"
+        if f.exists():
+            res["support"][f"seed{s}"] = {k: v for k, v in json.load(open(f)).items() if k != "env"}
+    for h in HYBRIDS:
+        f = OUT / "cascade" / h / "seed0.json"
+        if f.exists():
+            J = json.load(open(f))
+            res["cascade"][h] = [dict(upto=st["randomised_upto"], ttl=st["share_attack_mean"].get("ttl"))
+                                 for st in J["steps"]]
+    _save(res, OUT / "summary.json")
+    L = ["# Attribution sanity checks (D15)", "", "| model | kind | trained TTL | randomised TTL | rho | rule a | "
+         "TTL drop LB95 | rule b | PASS |", "|---|---|---|---|---|---|---|---|---|"]
+    for mname, v in res["models"].items():
+        if "passed" in v:
+            L.append(f"| {mname} | {v['kind']} | {v['trained_mean']['ttl']:.3f} | {v['randomised_mean']['ttl']:.3f} | "
+                     f"{v['spearman_rho']:.2f} | {v['rule_a_rho_le_0_5']} | {v['ttl_drop_lb95']:.3f} | "
+                     f"{v['rule_b_lb_gt_0_10']} | **{v['passed']}** |")
+        else:
+            L.append(f"| {mname} | incomplete | | | | | | | |")
+    L += ["", f"Hybrids passed: {res['hybrids_passed']}/6 -> {res['title_consequence']}",
+          f"Trees 'same shortcut' claim: {res['trees_same_shortcut_claim']}",
+          f"Background robust (TTL largest with stratified background for every model): {res['background_robust']}"]
+    (OUT / "summary.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("\n".join(L))
+    return res
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--checks", nargs="+", default=["randomisation", "background", "support", "cascade"])
+    ap.add_argument("--models", nargs="+", default=DL_MODELS + TAB_MODELS)
+    ap.add_argument("--seeds", nargs="+", type=int, default=SEEDS)
+    ap.add_argument("--summarise", action="store_true")
+    a = ap.parse_args(argv)
+    if a.summarise:
+        summarise(); return
+    for s in a.seeds:
+        run_seed(s, a.checks, a.models)
+
+
+if __name__ == "__main__":
+    main()

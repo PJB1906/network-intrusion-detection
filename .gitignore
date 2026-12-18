@@ -1,0 +1,65 @@
+# Revert safety net (2026-12-11). Tracks code, docs, paper sources and SMALL result JSONs only.
+# Large / reproducible / sensitive material is excluded.
+
+# datasets and environments
+data/
+.venv/
+*.csv
+*.parquet
+*.npy
+*.memmap
+
+# large experiment binaries (results JSONs ARE tracked; binaries are not)
+*.npz
+*.pt
+model.*
+*.tmp/
+experiments/logs_v5/
+experiments/runner/queue/*.log
+experiments/runner/*.log
+experiments/stats/cache/
+
+# Codex deployment site (separate git repo) and dashboard runtime/deployment files (may hold service config)
+sites/
+dashboard/hosted_deployment.json
+dashboard/*.log
+dashboard/*.pid
+dashboard/__pycache__/
+
+# LaTeX build files
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.fls
+paper/*.fdb_latexmk
+paper/sections/*.aux
+
+# caches
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Private research workflow and assistant context
+.claude/
+.codex/
+AGENTS.md
+CLAUDE.md
+**/AGENTS.md
+**/CLAUDE.md
+**/*HANDOFF*
+**/*handoff*
+**/*DECISIONS*
+**/*PROGRESS*
+**/*MEMORY*
+**/*memory*
+reviews/
+
+# Research-paper material kept out of the project repository
+paper/
+literature/
+docs/
+rq1.html
+rq1.txt

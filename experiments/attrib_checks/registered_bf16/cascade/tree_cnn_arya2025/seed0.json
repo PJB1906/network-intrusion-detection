@@ -1,0 +1,111 @@
+{
+ "protocol": "clean_temporal",
+ "model": "tree_cnn_arya2025",
+ "seed": 0,
+ "trained": {
+  "background": "benign",
+  "share_attack_mean": {
+   "ttl": 0.9246504117058675,
+   "sep": 0.03671201742505205,
+   "behavioural": 0.03863757086908059
+  },
+  "per_background": [
+   {
+    "ttl": 0.9338288368774058,
+    "sep": 0.03531517642821547,
+    "behavioural": 0.030855986694378838
+   },
+   {
+    "ttl": 0.9209579632377556,
+    "sep": 0.037400248278275115,
+    "behavioural": 0.04164178848396935
+   },
+   {
+    "ttl": 0.9191644350024409,
+    "sep": 0.03742062756866556,
+    "behavioural": 0.04341493742889357
+   }
+  ]
+ },
+ "reload_check": {
+  "ok": true,
+  "max_abs_diff": 0.0,
+  "tolerance": 0.001,
+  "saved": {
+   "ttl": 0.9246504117058675,
+   "sep": 0.03671201742505205,
+   "behavioural": 0.03863757086908059
+  }
+ },
+ "env": {
+  "python": "3.14.7",
+  "numpy": "2.5.5",
+  "torch": "2.11.0+cu128",
+  "xgboost": "3.4.1",
+  "lightgbm": "4.7.0",
+  "sklearn": "1.9.1",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+ },
+ "check": "cascade",
+ "module_order_output_to_input": [
+  "head",
+  "conv"
+ ],
+ "steps": [
+  {
+   "randomised_upto": "head",
+   "n_randomised": 1,
+   "background": "benign",
+   "share_attack_mean": {
+    "ttl": 0.5934857196770192,
+    "sep": 0.1084525225904545,
+    "behavioural": 0.29806175773252613
+   },
+   "per_background": [
+    {
+     "ttl": 0.5934968198259025,
+     "sep": 0.11785057311533154,
+     "behavioural": 0.28865260705876583
+    },
+    {
+     "ttl": 0.5965841535492438,
+     "sep": 0.10507313722991062,
+     "behavioural": 0.29834270922084544
+    },
+    {
+     "ttl": 0.5903761856559115,
+     "sep": 0.10243385742612131,
+     "behavioural": 0.30718995691796713
+    }
+   ]
+  },
+  {
+   "randomised_upto": "conv",
+   "n_randomised": 2,
+   "background": "benign",
+   "share_attack_mean": {
+    "ttl": 0.5122456658794049,
+    "sep": 0.2573140911979097,
+    "behavioural": 0.2304402429226855
+   },
+   "per_background": [
+    {
+     "ttl": 0.516248864329463,
+     "sep": 0.2553598709288036,
+     "behavioural": 0.2283912647417335
+    },
+    {
+     "ttl": 0.5086100941445584,
+     "sep": 0.25772097206628963,
+     "behavioural": 0.23366893378915196
+    },
+    {
+     "ttl": 0.511878039164193,
+     "sep": 0.25886143059863587,
+     "behavioural": 0.2292605302371711
+    }
+   ]
+  }
+ ],
+ "seconds": 4.9
+}

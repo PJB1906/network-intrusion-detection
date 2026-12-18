@@ -1,0 +1,76 @@
+{
+ "protocol": "clean_temporal",
+ "model": "xgboost",
+ "seed": 2,
+ "trained": {
+  "background": "benign",
+  "share_attack_mean": {
+   "ttl": 0.9244128335519884,
+   "sep": 0.05244689651596183,
+   "behavioural": 0.02314026993204982
+  },
+  "per_background": [
+   {
+    "ttl": 0.9194090316256038,
+    "sep": 0.0553289676417293,
+    "behavioural": 0.025262000732666934
+   },
+   {
+    "ttl": 0.9264243654162608,
+    "sep": 0.051296080490612045,
+    "behavioural": 0.022279554093127197
+   },
+   {
+    "ttl": 0.9274051036141007,
+    "sep": 0.05071564141554416,
+    "behavioural": 0.02187925497035534
+   }
+  ]
+ },
+ "reload_check": {
+  "ok": true,
+  "max_abs_diff": 0.0,
+  "tolerance": 0.001,
+  "saved": {
+   "ttl": 0.9244128335519884,
+   "sep": 0.05244689651596183,
+   "behavioural": 0.02314026993204982
+  }
+ },
+ "env": {
+  "python": "3.14.7",
+  "numpy": "2.5.5",
+  "torch": "2.11.0+cu128",
+  "xgboost": "3.4.1",
+  "lightgbm": "4.7.0",
+  "sklearn": "1.9.1",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+ },
+ "check": "background",
+ "stratified": {
+  "background": "stratified",
+  "share_attack_mean": {
+   "ttl": 0.9238686553273677,
+   "sep": 0.05310848767675264,
+   "behavioural": 0.023022856995879668
+  },
+  "per_background": [
+   {
+    "ttl": 0.9248269364512814,
+    "sep": 0.052547111769745636,
+    "behavioural": 0.022625951778973037
+   },
+   {
+    "ttl": 0.9241559856978393,
+    "sep": 0.05316334104153985,
+    "behavioural": 0.022680673260620867
+   },
+   {
+    "ttl": 0.9226230438329825,
+    "sep": 0.05361501021897244,
+    "behavioural": 0.023761945948045104
+   }
+  ]
+ },
+ "seconds": 4.4
+}

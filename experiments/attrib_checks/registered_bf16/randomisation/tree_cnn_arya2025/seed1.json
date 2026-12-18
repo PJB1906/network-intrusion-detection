@@ -1,0 +1,132 @@
+{
+ "protocol": "clean_temporal",
+ "model": "tree_cnn_arya2025",
+ "seed": 1,
+ "trained": {
+  "background": "benign",
+  "share_attack_mean": {
+   "ttl": 0.8238359281942244,
+   "sep": 0.11842949915008653,
+   "behavioural": 0.05773457265568907
+  },
+  "per_background": [
+   {
+    "ttl": 0.8210947944182924,
+    "sep": 0.12343199087642069,
+    "behavioural": 0.055473214705286884
+   },
+   {
+    "ttl": 0.8186787883700553,
+    "sep": 0.11803422641036428,
+    "behavioural": 0.06328698521958032
+   },
+   {
+    "ttl": 0.8317342017943253,
+    "sep": 0.11382228016347463,
+    "behavioural": 0.05444351804220002
+   }
+  ]
+ },
+ "reload_check": {
+  "ok": true,
+  "max_abs_diff": 0.0,
+  "tolerance": 0.001,
+  "saved": {
+   "ttl": 0.8238359281942244,
+   "sep": 0.11842949915008653,
+   "behavioural": 0.05773457265568907
+  }
+ },
+ "env": {
+  "python": "3.14.7",
+  "numpy": "2.5.5",
+  "torch": "2.11.0+cu128",
+  "xgboost": "3.4.1",
+  "lightgbm": "4.7.0",
+  "sklearn": "1.9.1",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+ },
+ "check": "randomisation",
+ "kind": "weight_randomised",
+ "draws": [
+  {
+   "torch_seed": 20100,
+   "background": "benign",
+   "share_attack_mean": {
+    "ttl": 0.3721928979072564,
+    "sep": 0.4243647347482713,
+    "behavioural": 0.20344236734447232
+   },
+   "per_background": [
+    {
+     "ttl": 0.37303228499079505,
+     "sep": 0.4276242354721906,
+     "behavioural": 0.19934347953701437
+    },
+    {
+     "ttl": 0.3774181988183644,
+     "sep": 0.4169922778393009,
+     "behavioural": 0.20558952334233474
+    },
+    {
+     "ttl": 0.3661282099126097,
+     "sep": 0.4284776909333225,
+     "behavioural": 0.2053940991540679
+    }
+   ]
+  },
+  {
+   "torch_seed": 20101,
+   "background": "benign",
+   "share_attack_mean": {
+    "ttl": 0.3584806016801756,
+    "sep": 0.3374210177729575,
+    "behavioural": 0.30409838054686683
+   },
+   "per_background": [
+    {
+     "ttl": 0.3586468057212311,
+     "sep": 0.34019003156906924,
+     "behavioural": 0.3011631627096995
+    },
+    {
+     "ttl": 0.3565913952092252,
+     "sep": 0.3334442231354033,
+     "behavioural": 0.3099643816553715
+    },
+    {
+     "ttl": 0.36020360411007046,
+     "sep": 0.33862879861440004,
+     "behavioural": 0.3011675972755295
+    }
+   ]
+  },
+  {
+   "torch_seed": 20102,
+   "background": "benign",
+   "share_attack_mean": {
+    "ttl": 0.7131447226617738,
+    "sep": 0.1314773662231708,
+    "behavioural": 0.15537791111505544
+   },
+   "per_background": [
+    {
+     "ttl": 0.7191986102359299,
+     "sep": 0.1311094091225214,
+     "behavioural": 0.1496919806415487
+    },
+    {
+     "ttl": 0.7071838644940024,
+     "sep": 0.137129783552677,
+     "behavioural": 0.15568635195332062
+    },
+    {
+     "ttl": 0.713051693255389,
+     "sep": 0.12619290599431404,
+     "behavioural": 0.16075540075029698
+    }
+   ]
+  }
+ ],
+ "seconds": 7.5
+}

@@ -1,0 +1,1062 @@
+{
+ "indomain_version": 1,
+ "stage": "frozen",
+ "corpus": "ton_iot",
+ "model": "cnn_akgun2022",
+ "seed": 2,
+ "split_fingerprint": "be043d6d2a20f5e9",
+ "dry_run": false,
+ "source": {
+  "dir": "experiments\\results_v5\\clean_temporal\\cnn_akgun2022\\seed2",
+  "tag": null,
+  "protocol": "clean_temporal",
+  "kind": "dl",
+  "train_version": 5,
+  "config": {
+   "lr": 0.00017186587701131594,
+   "batch": 256,
+   "wd": 1e-05,
+   "beta": 0.5
+  },
+  "config_source": "selected4-inherited-from-inception_akgun2022"
+ },
+ "source_metrics_sha1": "3a0a77d3ad9acc0f",
+ "thresholds": "frozen UNSW clean_temporal VALIDATION rules (train_info.rules)",
+ "rules": {
+  "max_ba": {
+   "t": -8.50010870869633,
+   "gamma": 1.0,
+   "val_ba": 0.9997466141313298
+  },
+  "fpr_0.001": {
+   "t": -9.42190168984648,
+   "gamma": 0.9309999999999974,
+   "val_fp_expected": 78.931,
+   "val_fpr_expected": 0.001,
+   "n_benign_val": 78931,
+   "n_ties_at_threshold": 1
+  },
+  "fpr_0.0001": {
+   "t": 3.464471691024118,
+   "gamma": 0.8931000000000004,
+   "val_fp_expected": 7.8931000000000004,
+   "val_fpr_expected": 0.0001,
+   "n_benign_val": 78931,
+   "n_ties_at_threshold": 1
+  }
+ },
+ "unsw_features": [
+  "L7_PROTO",
+  "IN_BYTES",
+  "OUT_BYTES",
+  "OUT_PKTS",
+  "TCP_FLAGS",
+  "CLIENT_TCP_FLAGS",
+  "SERVER_TCP_FLAGS",
+  "MIN_TTL",
+  "MAX_TTL",
+  "SHORTEST_FLOW_PKT",
+  "MIN_IP_PKT_LEN",
+  "SRC_TO_DST_SECOND_BYTES",
+  "RETRANSMITTED_IN_BYTES",
+  "RETRANSMITTED_OUT_BYTES",
+  "RETRANSMITTED_OUT_PKTS",
+  "NUM_PKTS_128_TO_256_BYTES",
+  "NUM_PKTS_1024_TO_1514_BYTES",
+  "ICMP_TYPE",
+  "ICMP_IPV4_TYPE",
+  "SRC_TO_DST_IAT_MIN"
+ ],
+ "scorer": {
+  "kind": "dl",
+  "n_params": 145098,
+  "reload_check": {
+   "available": true,
+   "ok": true,
+   "n": 80997,
+   "max_abs_diff": 0.0,
+   "n_max_ba_decision_flips": 0,
+   "tolerance": 0.001
+  }
+ },
+ "test": {
+  "n": 806972,
+  "n_benign": 189013,
+  "n_attack": 617959,
+  "n_nonfinite_scores": 0,
+  "auroc": 0.2589062300322037,
+  "pr_auc": 0.6281163128265157,
+  "families": {
+   "scanning": {
+    "n": 8653,
+    "supported": true,
+    "auroc_vs_benign": 0.33752125028177954
+   },
+   "dos": {
+    "n": 9362,
+    "supported": true,
+    "auroc_vs_benign": 0.35642551555155666
+   },
+   "injection": {
+    "n": 66044,
+    "supported": true,
+    "auroc_vs_benign": 0.2564225258196605
+   },
+   "ddos": {
+    "n": 88028,
+    "supported": true,
+    "auroc_vs_benign": 0.1912393799747083
+   },
+   "password": {
+    "n": 135940,
+    "supported": true,
+    "auroc_vs_benign": 0.33076156328500556
+   },
+   "xss": {
+    "n": 304513,
+    "supported": true,
+    "auroc_vs_benign": 0.23200025044413575
+   },
+   "ransomware": {
+    "n": 552,
+    "supported": true,
+    "auroc_vs_benign": 0.3460184846958997
+   },
+   "Backdoor": {
+    "n": 3901,
+    "supported": true,
+    "auroc_vs_benign": 0.9393851175896177
+   },
+   "mitm": {
+    "n": 966,
+    "supported": true,
+    "auroc_vs_benign": 0.51765609711532
+   }
+  },
+  "matched": {
+   "DoS": {
+    "members": [
+     "dos",
+     "ddos"
+    ],
+    "members_supported": [
+     "dos",
+     "ddos"
+    ],
+    "n": 97390,
+    "auroc_vs_benign_pooled": 0.2071185523873837
+   },
+   "Reconnaissance": {
+    "members": [
+     "scanning"
+    ],
+    "members_supported": [
+     "scanning"
+    ],
+    "n": 8653,
+    "auroc_vs_benign_pooled": 0.33752125028177954
+   },
+   "Backdoor": {
+    "members": [
+     "Backdoor"
+    ],
+    "members_supported": [
+     "Backdoor"
+    ],
+    "n": 3901,
+    "auroc_vs_benign_pooled": 0.9393851175896177
+   }
+  },
+  "rules": {
+   "max_ba": {
+    "benign_fpr": 0.8938803151106008,
+    "benign_fp": 168955,
+    "benign_fpr_ci95": [
+     0.8924831434303324,
+     0.8952653936422482
+    ],
+    "dr_by_family": {
+     "scanning": {
+      "dr": 0.9516930544319889,
+      "k": 8235,
+      "n": 8653,
+      "ci95": [
+       0.9469631076777453,
+       0.9561157904579145
+      ],
+      "supported": true
+     },
+     "dos": {
+      "dr": 0.6326639606921598,
+      "k": 5923,
+      "n": 9362,
+      "ci95": [
+       0.6228052554634831,
+       0.6424400575755935
+      ],
+      "supported": true
+     },
+     "injection": {
+      "dr": 0.982875052994973,
+      "k": 64913,
+      "n": 66044,
+      "ci95": [
+       0.9818565380596254,
+       0.9838508179695016
+      ],
+      "supported": true
+     },
+     "ddos": {
+      "dr": 0.9751215522333803,
+      "k": 85838,
+      "n": 88028,
+      "ci95": [
+       0.9740711673302107,
+       0.9761404660334891
+      ],
+      "supported": true
+     },
+     "password": {
+      "dr": 0.9797042813005737,
+      "k": 133181,
+      "n": 135940,
+      "ci95": [
+       0.9789406982271727,
+       0.9804473051039634
+      ],
+      "supported": true
+     },
+     "xss": {
+      "dr": 0.9622971761468312,
+      "k": 293032,
+      "n": 304513,
+      "ci95": [
+       0.9616145908123893,
+       0.9629709452563656
+      ],
+      "supported": true
+     },
+     "ransomware": {
+      "dr": 0.9963768115942029,
+      "k": 550,
+      "n": 552,
+      "ci95": [
+       0.9869735915012137,
+       0.999560913496292
+      ],
+      "supported": true
+     },
+     "Backdoor": {
+      "dr": 0.9953857985132017,
+      "k": 3883,
+      "n": 3901,
+      "ci95": [
+       0.9927173395741201,
+       0.9972631084419841
+      ],
+      "supported": true
+     },
+     "mitm": {
+      "dr": 0.9047619047619048,
+      "k": 874,
+      "n": 966,
+      "ci95": [
+       0.8844792781667341,
+       0.922534339559755
+      ],
+      "supported": true
+     }
+    },
+    "macro_dr": 0.931208843629913,
+    "macro_dr_families": [
+     "scanning",
+     "dos",
+     "injection",
+     "ddos",
+     "password",
+     "xss",
+     "ransomware",
+     "Backdoor",
+     "mitm"
+    ],
+    "macro_dr_supported": 0.931208843629913,
+    "macro_dr_supported_families": [
+     "scanning",
+     "dos",
+     "injection",
+     "ddos",
+     "password",
+     "xss",
+     "ransomware",
+     "Backdoor",
+     "mitm"
+    ],
+    "dr_all_attacks": 0.9651595008730353,
+    "matched_dr_pooled": {
+     "DoS": 0.9422014580552418,
+     "Reconnaissance": 0.9516930544319889,
+     "Backdoor": 0.9953857985132017
+    }
+   },
+   "fpr_0.001": {
+    "benign_fpr": 0.9112071656446911,
+    "benign_fp": 172230,
+    "benign_fpr_ci95": [
+     0.9099158755725185,
+     0.912485827958658
+    ],
+    "dr_by_family": {
+     "scanning": {
+      "dr": 0.9527331561308217,
+      "k": 8244,
+      "n": 8653,
+      "ci95": [
+       0.9480492592083654,
+       0.957109082321304
+      ],
+      "supported": true
+     },
+     "dos": {
+      "dr": 0.6326639606921598,
+      "k": 5923,
+      "n": 9362,
+      "ci95": [
+       0.6228052554634831,
+       0.6424400575755935
+      ],
+      "supported": true
+     },
+     "injection": {
+      "dr": 0.9852371146508389,
+      "k": 65069,
+      "n": 66044,
+      "ci95": [
+       0.9842881317721706,
+       0.9861431060366802
+      ],
+      "supported": true
+     },
+     "ddos": {
+      "dr": 0.976325714545372,
+      "k": 85944,
+      "n": 88028,
+      "ci95": [
+       0.9752998744646912,
+       0.9773199981782635
+      ],
+      "supported": true
+     },
+     "password": {
+      "dr": 0.9980947476828013,
+      "k": 135681,
+      "n": 135940,
+      "ci95": [
+       0.9978482889386214,
+       0.998319554210748
+      ],
+      "supported": true
+     },
+     "xss": {
+      "dr": 0.9683658825731578,
+      "k": 294880,
+      "n": 304513,
+      "ci95": [
+       0.9677381208939189,
+       0.968984709769398
+      ],
+      "supported": true
+     },
+     "ransomware": {
+      "dr": 0.9981884057971014,
+      "k": 551,
+      "n": 552,
+      "ci95": [
+       0.9899481413163027,
+       0.9999541354576359
+      ],
+      "supported": true
+     },
+     "Backdoor": {
+      "dr": 0.9953857985132017,
+      "k": 3883,
+      "n": 3901,
+      "ci95": [
+       0.9927173395741201,
+       0.9972631084419841
+      ],
+      "supported": true
+     },
+     "mitm": {
+      "dr": 0.9057971014492754,
+      "k": 875,
+      "n": 966,
+      "ci95": [
+       0.8856010518955064,
+       0.9234761135651267
+      ],
+      "supported": true
+     }
+    },
+    "macro_dr": 0.9347546535594145,
+    "macro_dr_families": [
+     "scanning",
+     "dos",
+     "injection",
+     "ddos",
+     "password",
+     "xss",
+     "ransomware",
+     "Backdoor",
+     "mitm"
+    ],
+    "macro_dr_supported": 0.9347546535594145,
+    "macro_dr_supported_families": [
+     "scanning",
+     "dos",
+     "injection",
+     "ddos",
+     "password",
+     "xss",
+     "ransomware",
+     "Backdoor",
+     "mitm"
+    ],
+    "dr_all_attacks": 0.9726373432541641,
+    "matched_dr_pooled": {
+     "DoS": 0.94328986548927,
+     "Reconnaissance": 0.9527331561308217,
+     "Backdoor": 0.9953857985132017
+    }
+   },
+   "fpr_0.0001": {
+    "benign_fpr": 0.4525984985159751,
+    "benign_fp": 85547,
+    "benign_fpr_ci95": [
+     0.45035265161933485,
+     0.45484579936476904
+    ],
+    "dr_by_family": {
+     "scanning": {
+      "dr": 0.18109326245232868,
+      "k": 1567,
+      "n": 8653,
+      "ci95": [
+       0.17302990755291073,
+       0.1893719296888965
+      ],
+      "supported": true
+     },
+     "dos": {
+      "dr": 0.19055757316812647,
+      "k": 1784,
+      "n": 9362,
+      "ci95": [
+       0.18264582480619315,
+       0.1986623215041639
+      ],
+      "supported": true
+     },
+     "injection": {
+      "dr": 0.027845072981648598,
+      "k": 1839,
+      "n": 66044,
+      "ci95": [
+       0.02660348382604205,
+       0.0291283748488308
+      ],
+      "supported": true
+     },
+     "ddos": {
+      "dr": 0.04843913300313537,
+      "k": 4264,
+      "n": 88028,
+      "ci95": [
+       0.04703009755961566,
+       0.04987801953166126
+      ],
+      "supported": true
+     },
+     "password": {
+      "dr": 0.04637340002942475,
+      "k": 6304,
+      "n": 135940,
+      "ci95": [
+       0.04526151980373102,
+       0.04750468062776873
+      ],
+      "supported": true
+     },
+     "xss": {
+      "dr": 0.0044530118582786285,
+      "k": 1356,
+      "n": 304513,
+      "ci95": [
+       0.004219611507712656,
+       0.004695918689422258
+      ],
+      "supported": true
+     },
+     "ransomware": {
+      "dr": 0.10144927536231885,
+      "k": 56,
+      "n": 552,
+      "ci95": [
+       0.07754665954067376,
+       0.12971483478240825
+      ],
+      "supported": true
+     },
+     "Backdoor": {
+      "dr": 0.9810305049987182,
+      "k": 3827,
+      "n": 3901,
+      "ci95": [
+       0.976243398881862,
+       0.985076254560388
+      ],
+      "supported": true
+     },
+     "mitm": {
+      "dr": 0.7743271221532091,
+      "k": 748,
+      "n": 966,
+      "ci95": [
+       0.746633646561055,
+       0.800336901531697
+      ],
+      "supported": true
+     }
+    },
+    "macro_dr": 0.2617298173341321,
+    "macro_dr_families": [
+     "scanning",
+     "dos",
+     "injection",
+     "ddos",
+     "password",
+     "xss",
+     "ransomware",
+     "Backdoor",
+     "mitm"
+    ],
+    "macro_dr_supported": 0.2617298173341321,
+    "macro_dr_supported_families": [
+     "scanning",
+     "dos",
+     "injection",
+     "ddos",
+     "password",
+     "xss",
+     "ransomware",
+     "Backdoor",
+     "mitm"
+    ],
+    "dr_all_attacks": 0.03518841864913368,
+    "matched_dr_pooled": {
+     "DoS": 0.062100831707567514,
+     "Reconnaissance": 0.18109326245232868,
+     "Backdoor": 0.9810305049987182
+    }
+   }
+  },
+  "sub_novel_vs_train": {
+   "n": 800494,
+   "n_benign": 188037,
+   "n_attack": 612457,
+   "n_nonfinite_scores": 0,
+   "auroc": 0.2595542146880758,
+   "pr_auc": 0.6275273800571575,
+   "families": {
+    "scanning": {
+     "n": 7835,
+     "supported": true,
+     "auroc_vs_benign": 0.3439554166007037
+    },
+    "dos": {
+     "n": 6919,
+     "supported": true,
+     "auroc_vs_benign": 0.46171995576946856
+    },
+    "injection": {
+     "n": 65433,
+     "supported": true,
+     "auroc_vs_benign": 0.2573416507952466
+    },
+    "ddos": {
+     "n": 87015,
+     "supported": true,
+     "auroc_vs_benign": 0.19180058338393374
+    },
+    "password": {
+     "n": 135754,
+     "supported": true,
+     "auroc_vs_benign": 0.33027518557232827
+    },
+    "xss": {
+     "n": 304126,
+     "supported": true,
+     "auroc_vs_benign": 0.23135896215710033
+    },
+    "ransomware": {
+     "n": 549,
+     "supported": true,
+     "auroc_vs_benign": 0.34605575484877493
+    },
+    "Backdoor": {
+     "n": 3893,
+     "supported": true,
+     "auroc_vs_benign": 0.9409521021340219
+    },
+    "mitm": {
+     "n": 933,
+     "supported": true,
+     "auroc_vs_benign": 0.5321931322027048
+    }
+   },
+   "matched": {
+    "DoS": {
+     "members": [
+      "dos",
+      "ddos"
+     ],
+     "members_supported": [
+      "dos",
+      "ddos"
+     ],
+     "n": 93934,
+     "auroc_vs_benign_pooled": 0.21168233160646782
+    },
+    "Reconnaissance": {
+     "members": [
+      "scanning"
+     ],
+     "members_supported": [
+      "scanning"
+     ],
+     "n": 7835,
+     "auroc_vs_benign_pooled": 0.3439554166007037
+    },
+    "Backdoor": {
+     "members": [
+      "Backdoor"
+     ],
+     "members_supported": [
+      "Backdoor"
+     ],
+     "n": 3893,
+     "auroc_vs_benign_pooled": 0.9409521021340219
+    }
+   },
+   "rules": {
+    "max_ba": {
+     "benign_fpr": 0.8950047065205252,
+     "benign_fp": 168294,
+     "benign_fpr_ci95": [
+      0.8936103973020271,
+      0.8963868248964867
+     ],
+     "dr_by_family": {
+      "scanning": {
+       "dr": 0.9744735162731334,
+       "k": 7635,
+       "n": 7835,
+       "ci95": [
+        0.9707359206559759,
+        0.9778522195107923
+       ],
+       "supported": true
+      },
+      "dos": {
+       "dr": 0.8527243821361469,
+       "k": 5900,
+       "n": 6919,
+       "ci95": [
+        0.8441534409451654,
+        0.8609969139254847
+       ],
+       "supported": true
+      },
+      "injection": {
+       "dr": 0.991334647654853,
+       "k": 64866,
+       "n": 65433,
+       "ci95": [
+        0.9905946259175057,
+        0.9920305868799573
+       ],
+       "supported": true
+      },
+      "ddos": {
+       "dr": 0.9860368901913463,
+       "k": 85800,
+       "n": 87015,
+       "ci95": [
+        0.9852351012141396,
+        0.986806031463606
+       ],
+       "supported": true
+      },
+      "password": {
+       "dr": 0.9809287387480295,
+       "k": 133165,
+       "n": 135754,
+       "ci95": [
+        0.9801871179868328,
+        0.981649715315663
+       ],
+       "supported": true
+      },
+      "xss": {
+       "dr": 0.9633244115925637,
+       "k": 292972,
+       "n": 304126,
+       "ci95": [
+        0.9626503075479875,
+        0.9639896681819045
+       ],
+       "supported": true
+      },
+      "ransomware": {
+       "dr": 0.9981785063752276,
+       "k": 548,
+       "n": 549,
+       "ci95": [
+        0.9898934416846161,
+        0.9999538848375003
+       ],
+       "supported": true
+      },
+      "Backdoor": {
+       "dr": 0.9971744156177755,
+       "k": 3882,
+       "n": 3893,
+       "ci95": [
+        0.9949498861047003,
+        0.9985886607110437
+       ],
+       "supported": true
+      },
+      "mitm": {
+       "dr": 0.9367631296891747,
+       "k": 874,
+       "n": 933,
+       "ci95": [
+        0.9191838543487718,
+        0.9515162296431584
+       ],
+       "supported": true
+      }
+     },
+     "macro_dr": 0.9645487375864723,
+     "macro_dr_families": [
+      "scanning",
+      "dos",
+      "injection",
+      "ddos",
+      "password",
+      "xss",
+      "ransomware",
+      "Backdoor",
+      "mitm"
+     ],
+     "macro_dr_supported": 0.9645487375864723,
+     "macro_dr_supported_families": [
+      "scanning",
+      "dos",
+      "injection",
+      "ddos",
+      "password",
+      "xss",
+      "ransomware",
+      "Backdoor",
+      "mitm"
+     ],
+     "dr_all_attacks": 0.9725450113232439,
+     "matched_dr_pooled": {
+      "DoS": 0.9762173440926608,
+      "Reconnaissance": 0.9744735162731334,
+      "Backdoor": 0.9971744156177755
+     }
+    },
+    "fpr_0.001": {
+     "benign_fpr": 0.9124214915149678,
+     "benign_fp": 171569,
+     "benign_fpr_ci95": [
+      0.9111347832565699,
+      0.9136954686805846
+     ],
+     "dr_by_family": {
+      "scanning": {
+       "dr": 0.9756222080408423,
+       "k": 7644,
+       "n": 7835,
+       "ci95": [
+        0.9719614692101421,
+        0.9789229967000741
+       ],
+       "supported": true
+      },
+      "dos": {
+       "dr": 0.8527243821361469,
+       "k": 5900,
+       "n": 6919,
+       "ci95": [
+        0.8441534409451654,
+        0.8609969139254847
+       ],
+       "supported": true
+      },
+      "injection": {
+       "dr": 0.9937034829520273,
+       "k": 65021,
+       "n": 65433,
+       "ci95": [
+        0.9930673409867696,
+        0.9942952242357395
+       ],
+       "supported": true
+      },
+      "ddos": {
+       "dr": 0.9872550709647762,
+       "k": 85906,
+       "n": 87015,
+       "ci95": [
+        0.9864875528294783,
+        0.9879898450917196
+       ],
+       "supported": true
+      },
+      "password": {
+       "dr": 0.999344402374884,
+       "k": 135665,
+       "n": 135754,
+       "ci95": [
+        0.9991932916954619,
+        0.9994734692205718
+       ],
+       "supported": true
+      },
+      "xss": {
+       "dr": 0.969400840441133,
+       "k": 294820,
+       "n": 304126,
+       "ci95": [
+        0.968782598475744,
+        0.970010116259661
+       ],
+       "supported": true
+      },
+      "ransomware": {
+       "dr": 1.0,
+       "k": 549,
+       "n": 549,
+       "ci95": [
+        0.9933032534130702,
+        1.0
+       ],
+       "supported": true
+      },
+      "Backdoor": {
+       "dr": 0.9971744156177755,
+       "k": 3882,
+       "n": 3893,
+       "ci95": [
+        0.9949498861047003,
+        0.9985886607110437
+       ],
+       "supported": true
+      },
+      "mitm": {
+       "dr": 0.9378349410503751,
+       "k": 875,
+       "n": 933,
+       "ci95": [
+        0.9203751756572169,
+        0.9524606527265163
+       ],
+       "supported": true
+      }
+     },
+     "macro_dr": 0.9681177492864401,
+     "macro_dr_families": [
+      "scanning",
+      "dos",
+      "injection",
+      "ddos",
+      "password",
+      "xss",
+      "ransomware",
+      "Backdoor",
+      "mitm"
+     ],
+     "macro_dr_supported": 0.9681177492864401,
+     "macro_dr_supported_families": [
+      "scanning",
+      "dos",
+      "injection",
+      "ddos",
+      "password",
+      "xss",
+      "ransomware",
+      "Backdoor",
+      "mitm"
+     ],
+     "dr_all_attacks": 0.9800883980426381,
+     "matched_dr_pooled": {
+      "DoS": 0.9773457959844146,
+      "Reconnaissance": 0.9756222080408423,
+      "Backdoor": 0.9971744156177755
+     }
+    },
+    "fpr_0.0001": {
+     "benign_fpr": 0.4547456085770354,
+     "benign_fp": 85509,
+     "benign_fpr_ci95": [
+      0.4524929996481125,
+      0.45699961280910467
+     ],
+     "dr_by_family": {
+      "scanning": {
+       "dr": 0.19285258455647736,
+       "k": 1511,
+       "n": 7835,
+       "ci95": [
+        0.18416813685666583,
+        0.20176610643328405
+       ],
+       "supported": true
+      },
+      "dos": {
+       "dr": 0.2576961988726695,
+       "k": 1783,
+       "n": 6919,
+       "ci95": [
+        0.24742219516247618,
+        0.2681747570281159
+       ],
+       "supported": true
+      },
+      "injection": {
+       "dr": 0.02810508459034432,
+       "k": 1839,
+       "n": 65433,
+       "ci95": [
+        0.02685205985137026,
+        0.0294001883962499
+       ],
+       "supported": true
+      },
+      "ddos": {
+       "dr": 0.04889961500890651,
+       "k": 4255,
+       "n": 87015,
+       "ci95": [
+        0.047476022790144325,
+        0.050353375234594266
+       ],
+       "supported": true
+      },
+      "password": {
+       "dr": 0.0464369374014762,
+       "k": 6304,
+       "n": 135754,
+       "ci95": [
+        0.045323569713227506,
+        0.04756972932479821
+       ],
+       "supported": true
+      },
+      "xss": {
+       "dr": 0.004458678310963219,
+       "k": 1356,
+       "n": 304126,
+       "ci95": [
+        0.0042249815800248875,
+        0.004701893510811228
+       ],
+       "supported": true
+      },
+      "ransomware": {
+       "dr": 0.10200364298724955,
+       "k": 56,
+       "n": 549,
+       "ci95": [
+        0.07797561194973542,
+        0.1304123528714411
+       ],
+       "supported": true
+      },
+      "Backdoor": {
+       "dr": 0.983046493706653,
+       "k": 3827,
+       "n": 3893,
+       "ci95": [
+        0.9784808869733452,
+        0.9868645258190814
+       ],
+       "supported": true
+      },
+      "mitm": {
+       "dr": 0.8017148981779206,
+       "k": 748,
+       "n": 933,
+       "ci95": [
+        0.7746598358265319,
+        0.8268496023535539
+       ],
+       "supported": true
+      }
+     },
+     "macro_dr": 0.2739126815125178,
+     "macro_dr_families": [
+      "scanning",
+      "dos",
+      "injection",
+      "ddos",
+      "password",
+      "xss",
+      "ransomware",
+      "Backdoor",
+      "mitm"
+     ],
+     "macro_dr_supported": 0.2739126815125178,
+     "macro_dr_supported_families": [
+      "scanning",
+      "dos",
+      "injection",
+      "ddos",
+      "password",
+      "xss",
+      "ransomware",
+      "Backdoor",
+      "mitm"
+     ],
+     "dr_all_attacks": 0.03539677071206632,
+     "matched_dr_pooled": {
+      "DoS": 0.06427917473971086,
+      "Reconnaissance": 0.19285258455647736,
+      "Backdoor": 0.983046493706653
+     }
+    }
+   },
+   "definition": "test-window flows whose feature vector never occurs in the target TRAIN window"
+  }
+ },
+ "test_inference_seconds": 1.72,
+ "notes": [],
+ "env": {
+  "python": "3.14.7",
+  "platform": "Windows-11-10.0.26340-SP0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1",
+  "xgboost": "3.4.1",
+  "lightgbm": "4.7.0",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "cublas_workspace": ":4096:8",
+  "git_commit": "6cbe668c7ee5d566ad6ac093755b4476508fa1a3"
+ },
+ "seconds": 3.2
+}

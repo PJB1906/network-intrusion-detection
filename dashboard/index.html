@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>NIDS · Experiment progress</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="NIDS overview"><span class="brand-mark">N</span><span>NIDS<span class="brand-sub">RESEARCH CONSOLE</span></span></a>
+    <nav aria-label="Dashboard sections">
+      <a href="#overview" class="nav-item selected" data-view="overview"><span>◫</span> Overview</a>
+      <a href="#searches" class="nav-item" data-view="searches"><span>▦</span> Tuning searches <b id="search-count">—</b></a>
+      <a href="#logs" class="nav-item" data-view="logs"><span>≡</span> Live logs</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="local-chip">LOCAL · READ ONLY</span><p>Your experiments keep running<br>when this window is closed.</p><span class="small">NetFlow intrusion detection study</span></div>
+  </aside>
+  <main>
+    <header class="topbar"><div><span class="eyebrow">EXPERIMENT MONITOR</span><span class="breadcrumb" id="breadcrumb">Overview</span></div><div class="top-actions"><span id="connection" class="connection">Connecting…</span><button id="refresh" class="button">Refresh now</button></div></header>
+    <div id="offline" class="banner error" hidden>Cannot reach the dashboard server. Displayed data may be out of date. Double-click “Open Progress Dashboard.cmd” to restart it.</div>
+    <div id="warnings" class="banner" hidden></div>
+    <section class="view" id="overview">
+      <div class="page-heading"><div><span class="eyebrow mint">YOUR RESEARCH, IN MOTION</span><h1>Experiment progress</h1><p>See what’s running, what’s finished, and what comes next.</p></div><div class="clock"><strong id="clock">—</strong><span>India Standard Time</span></div></div>
+      <div class="stats-grid">
+        <article class="stat"><span class="stat-label">CURRENT STAGE</span><strong id="current-stage">—</strong><span id="current-detail" class="stat-detail">Reading the runner…</span></article>
+        <article class="stat"><span class="stat-label">STAGE A SEARCHES FINISHED</span><strong id="finished-searches">—<small> / 29</small></strong><span id="search-detail" class="stat-detail">12 candidate settings per search</span></article>
+        <article class="stat"><span class="stat-label">STAGE A · ESTIMATED TIME LEFT</span><strong id="eta">Calculating</strong><span id="eta-detail" class="stat-detail">Provisional active computing hours</span></article>
+        <article class="stat gpu-stat"><span class="stat-label">GPU UTILIZATION <span class="live-dot"></span></span><strong id="gpu-main">—<small>%</small></strong><span id="gpu-detail" class="stat-detail">Waiting for GPU telemetry</span></article>
+      </div>
+      <div class="main-grid">
+        <article class="panel pipeline"><div class="panel-heading"><div><h2>Run pipeline</h2><p>Stages advance automatically when the previous one finishes.</p></div><span class="pill" id="stage-counter">— stages finished</span></div><div id="pipeline-list" class="pipeline-list"><div class="empty">Loading the experiment queue…</div></div><div class="footnote" id="plan-note">The primary stages are A, B and C. Additional checks are shown between and after them.</div></article>
+        <div class="right-stack">
+          <article class="panel workers"><div class="panel-heading"><div><h2>Running now</h2><p>Active experiment interpreters</p></div><span class="pill mint-pill" id="worker-count">— workers</span></div><div id="workers-list"><div class="empty">Reading worker details…</div></div></article>
+          <article class="panel resources"><div class="panel-heading"><div><h2>System resources</h2><p id="gpu-name">Live hardware readings</p></div></div><div id="resource-bars"></div><div id="telemetry-note" class="footnote"></div></article>
+        </div>
+      </div>
+      <article class="panel bottom-panel"><div><span class="eyebrow">ABOUT THE ESTIMATE</span><h2>A forecast, not a countdown.</h2><p id="estimate-explanation">The Stage A estimate uses measured candidate times. Model sizes and early stopping affect the finish time.</p></div><div class="deadline"><span>Queue cutoff · IST</span><strong id="deadline">—</strong><p>This cutoff can leave jobs unstarted.<br>It is not a promised completion time.</p></div></article>
+    </section>
+    <section class="view" id="searches" hidden>
+      <div class="page-heading"><div><span class="eyebrow mint">MODEL-BY-MODEL DETAIL</span><h1>Tuning searches</h1><p>Every filled square represents a saved candidate result.</p></div><div class="filter-wrap"><label for="search-stage">Stage</label><select id="search-stage"><option value="A">A · Primary tuning</option><option value="A2">A2 · Additional tuning</option></select></div></div>
+      <div class="filter-row"><div class="tabs" role="group" aria-label="Dataset filter"><button class="tab active" data-family="all">All datasets</button><button class="tab" data-family="unsw_random">UNSW · random</button><button class="tab" data-family="unsw_temporal">UNSW · time-based</button><button class="tab" data-family="cic_random">CIC · random</button></div><label class="check"><input id="unfinished-only" type="checkbox"> Show unfinished only</label></div>
+      <div class="search-grid" id="search-grid"></div><p class="footnote">A search finishes after all 12 results are saved and a validation-selected configuration is recorded. Smoke runs do not count.</p>
+    </section>
+    <section class="view" id="logs" hidden>
+      <div class="page-heading"><div><span class="eyebrow mint">DIRECT FROM THE RUNNER</span><h1>Live logs</h1><p>Recent console output. A long gap can mean a model is still training.</p></div></div>
+      <article class="panel log-panel"><div class="log-controls"><label for="log-source">Log source</label><select id="log-source"></select><label class="check"><input id="hide-warnings" type="checkbox" checked> Hide repeated library warnings</label><button id="copy-log" class="button">Copy visible log</button></div><pre id="log-output" tabindex="0" aria-label="Recent experiment log">Loading…</pre></article>
+      <div id="failure-list"></div>
+    </section>
+    <footer><span id="updated">Waiting for the first snapshot</span><span>Auto-refresh every 5 seconds · Local files only · Closing this page does not stop training</span></footer>
+  </main>
+</body>
+</html>

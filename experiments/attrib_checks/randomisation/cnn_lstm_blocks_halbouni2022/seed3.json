@@ -1,0 +1,236 @@
+{
+ "protocol": "clean_temporal",
+ "model": "cnn_lstm_blocks_halbouni2022",
+ "seed": 3,
+ "trained": {
+  "background": "benign",
+  "share_attack_mean": {
+   "ttl": 0.5946350697936419,
+   "sep": 0.3515840502469471,
+   "behavioural": 0.053780879959411144
+  },
+  "per_background": [
+   {
+    "ttl": 0.5869257508345005,
+    "sep": 0.3568232335898604,
+    "behavioural": 0.05625101557563917
+   },
+   {
+    "ttl": 0.6007884668190412,
+    "sep": 0.34691610239927523,
+    "behavioural": 0.05229543078168379
+   },
+   {
+    "ttl": 0.5961909917273841,
+    "sep": 0.3510128147517056,
+    "behavioural": 0.05279619352091047
+   }
+  ],
+  "mean_abs_phi_attack": [
+   1.065899769541817,
+   1.0632920746648178,
+   1.0628528567353324
+  ],
+  "p_attack_explain_min": 1.1767092207750034e-07,
+  "p_attack_explain_max": 0.9999999519585665,
+  "p_attack_explain_span": 0.9999998342876444
+ },
+ "reload_check": {
+  "ok": true,
+  "max_abs_diff": 0.0,
+  "tolerance": 0.001,
+  "saved": {
+   "ttl": 0.5946350697936419,
+   "sep": 0.3515840502469471,
+   "behavioural": 0.053780879959411144
+  }
+ },
+ "env": {
+  "python": "3.14.7",
+  "numpy": "2.5.5",
+  "torch": "2.11.0+cu128",
+  "xgboost": "3.4.1",
+  "lightgbm": "4.7.0",
+  "sklearn": "1.9.1",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "code_sha256": "aacc64ce0ef4ce067caedf90c9e010e29b5729f4496276a76c31cce46fed895e"
+ },
+ "trained_fp32": {
+  "background": "benign",
+  "share_attack_mean": {
+   "ttl": 0.5957003384460602,
+   "sep": 0.34935640333199336,
+   "behavioural": 0.05494325822194653
+  },
+  "per_background": [
+   {
+    "ttl": 0.5880830526132979,
+    "sep": 0.35455354281791096,
+    "behavioural": 0.05736340456879121
+   },
+   {
+    "ttl": 0.6017680738976813,
+    "sep": 0.344710959856014,
+    "behavioural": 0.053520966246304806
+   },
+   {
+    "ttl": 0.5972498888272015,
+    "sep": 0.3488047073220551,
+    "behavioural": 0.05394540385074359
+   }
+  ],
+  "mean_abs_phi_attack": [
+   1.0687202518889465,
+   1.0663692308110613,
+   1.065907681341541
+  ],
+  "p_attack_explain_min": 1.1538283973185617e-07,
+  "p_attack_explain_max": 0.9999999534154502,
+  "p_attack_explain_span": 0.9999998380326105
+ },
+ "trained_cmp": {
+  "background": "benign",
+  "share_attack_mean": {
+   "ttl": 0.5957003384460602,
+   "sep": 0.34935640333199336,
+   "behavioural": 0.05494325822194653
+  },
+  "per_background": [
+   {
+    "ttl": 0.5880830526132979,
+    "sep": 0.35455354281791096,
+    "behavioural": 0.05736340456879121
+   },
+   {
+    "ttl": 0.6017680738976813,
+    "sep": 0.344710959856014,
+    "behavioural": 0.053520966246304806
+   },
+   {
+    "ttl": 0.5972498888272015,
+    "sep": 0.3488047073220551,
+    "behavioural": 0.05394540385074359
+   }
+  ],
+  "mean_abs_phi_attack": [
+   1.0687202518889465,
+   1.0663692308110613,
+   1.065907681341541
+  ],
+  "p_attack_explain_min": 1.1538283973185617e-07,
+  "p_attack_explain_max": 0.9999999534154502,
+  "p_attack_explain_span": 0.9999998380326105
+ },
+ "fp32_vs_bf16_max_abs_diff": 0.0022276469149537514,
+ "check": "randomisation",
+ "kind": "weight_randomised",
+ "draws": [
+  {
+   "torch_seed": 20300,
+   "precision": "fp32",
+   "background": "benign",
+   "share_attack_mean": {
+    "ttl": 0.15351469886884106,
+    "sep": 0.35053759841148885,
+    "behavioural": 0.49594770271967015
+   },
+   "per_background": [
+    {
+     "ttl": 0.15418978760673027,
+     "sep": 0.34477515882610477,
+     "behavioural": 0.5010350535671649
+    },
+    {
+     "ttl": 0.15263344200757942,
+     "sep": 0.35535325030126047,
+     "behavioural": 0.4920133076911603
+    },
+    {
+     "ttl": 0.15372086699221352,
+     "sep": 0.3514843861071013,
+     "behavioural": 0.4947947469006852
+    }
+   ],
+   "mean_abs_phi_attack": [
+    4.1908904828394555e-05,
+    4.111785606097543e-05,
+    4.1794368649560544e-05
+   ],
+   "p_attack_explain_min": 0.8964704150457523,
+   "p_attack_explain_max": 0.8966228507771958,
+   "p_attack_explain_span": 0.00015243573144352318
+  },
+  {
+   "torch_seed": 20301,
+   "precision": "fp32",
+   "background": "benign",
+   "share_attack_mean": {
+    "ttl": 0.5432471903144668,
+    "sep": 0.1075462352138324,
+    "behavioural": 0.3492065744717008
+   },
+   "per_background": [
+    {
+     "ttl": 0.5377094813316255,
+     "sep": 0.10319714419554533,
+     "behavioural": 0.35909337447282913
+    },
+    {
+     "ttl": 0.5358559221766622,
+     "sep": 0.10713145369123481,
+     "behavioural": 0.357012624132103
+    },
+    {
+     "ttl": 0.5561761674351126,
+     "sep": 0.11231010775471703,
+     "behavioural": 0.33151372481017033
+    }
+   ],
+   "mean_abs_phi_attack": [
+    7.578772714316054e-05,
+    7.618477429586062e-05,
+    7.274575361233133e-05
+   ],
+   "p_attack_explain_min": 0.8929975124712856,
+   "p_attack_explain_max": 0.8931445254809975,
+   "p_attack_explain_span": 0.0001470130097119826
+  },
+  {
+   "torch_seed": 20302,
+   "precision": "fp32",
+   "background": "benign",
+   "share_attack_mean": {
+    "ttl": 0.18493418544351845,
+    "sep": 0.34976334359534705,
+    "behavioural": 0.4653024709611346
+   },
+   "per_background": [
+    {
+     "ttl": 0.18011712441887534,
+     "sep": 0.3547412553846489,
+     "behavioural": 0.4651416201964758
+    },
+    {
+     "ttl": 0.18575811627117395,
+     "sep": 0.35248415438970854,
+     "behavioural": 0.4617577293391176
+    },
+    {
+     "ttl": 0.18892731564050602,
+     "sep": 0.3420646210116836,
+     "behavioural": 0.46900806334781026
+    }
+   ],
+   "mean_abs_phi_attack": [
+    1.1997198056653777e-05,
+    1.2036691319013008e-05,
+    1.2068944490264558e-05
+   ],
+   "p_attack_explain_min": 0.9053436597053068,
+   "p_attack_explain_max": 0.9053948072351559,
+   "p_attack_explain_span": 5.114752984902715e-05
+  }
+ ],
+ "seconds": 10.3,
+ "code_sha256": "aacc64ce0ef4ce067caedf90c9e010e29b5729f4496276a76c31cce46fed895e"
+}
