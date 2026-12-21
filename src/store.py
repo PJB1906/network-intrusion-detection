@@ -24,6 +24,25 @@ ID_ENC = (["FLOW_START_S", "FLOW_END_S"] + [f"IPV4_SRC_O{i}" for i in range(1, 5
           + [f"IPV4_DST_O{i}" for i in range(1, 5)] + ["L4_DST_PORT", "DNS_QUERY_ID"])
 LABELS = ["Label", "Attack"]
 
+
+def source_host_id(ids) -> np.ndarray:
+    """Exact IPv4 source address (int64) from the encoded identifier columns IPV4_SRC_O1..O4 of ids.npy.
+
+    The octets are stored as float32. Combine them in int64 only: a float32 cannot hold a 32-bit address (at these
+    magnitudes only multiples of 16 to 256 are representable), so float arithmetic merges neighbouring addresses into one
+    "host". This was the bug found on 2026-12-21 in src/stump_scan.py (7 instead of 38 January source hosts;
+    docs/DEVIATIONS.md D20)."""
+    j = ID_ENC.index("IPV4_SRC_O1")
+    o = np.rint(np.asarray(ids)[:, j:j + 4]).astype(np.int64)
+    assert o.min(initial=0) >= 0 and o.max(initial=0) <= 255, "IPv4 octets out of range"
+    return (o[:, 0] << 24) | (o[:, 1] << 16) | (o[:, 2] << 8) | o[:, 3]
+
+
+def ip_str(h) -> str:
+    """Dotted-quad text of an int64 IPv4 address from source_host_id."""
+    h = int(h)
+    return ".".join(str((h >> s) & 255) for s in (24, 16, 8, 0))
+
 UNSW_CLASSES = ["Benign", "Analysis", "Backdoor", "DoS", "Exploits", "Fuzzers", "Generic", "Reconnaissance",
                 "Shellcode", "Worms"]
 CIC_MAP = {  # pre-registered merge of CIC-IDS2018 families (several collapse to 1 distinct flow after dedup)

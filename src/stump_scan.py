@@ -85,7 +85,10 @@ def pass1():
     xtr, xva = np.asarray(S["feat"][rows_tr]), np.asarray(S["feat"][rows_va])        # sign-log1p (monotone)
     ytr, yva = (d["y_train"] != 0).astype(int), (d["y_val"] != 0).astype(int)
     ids = np.asarray(S["ids"][rows_tr])
-    host = (ids[:, 2] * 2 ** 24 + ids[:, 3] * 2 ** 16 + ids[:, 4] * 2 ** 8 + ids[:, 5]).astype(np.int64)
+    # 2026-12-21 fix (docs/DEVIATIONS.md D20): the host ID was computed in float32 here, which merged the 38 January
+    # source addresses into 7 "hosts". The archived pass1.json (2026-12-10) carries those invalid host_eta2 values; the
+    # eta^2 criterion was dropped by Amendment 1 and never used. Exact int64 IDs from now on.
+    host = store.source_host_id(ids)
     res = []
     for j, f in enumerate(feat_cols):
         st = best_stump(xtr[:, j], ytr)
